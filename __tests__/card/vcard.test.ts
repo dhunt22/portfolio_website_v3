@@ -44,6 +44,13 @@ describe('the saved contact', () => {
     expect(vcard).not.toMatch(/^TEL/m);
   });
 
+  test('folds by bytes, not letters, so a line of accented words stays inside 75 octets and unfolds intact', () => {
+    const event = 'Café Señor, Zürich '.repeat(5).trim();
+    const vcard = buildVCard('AAAA', event);
+    for (const line of vcard.split('\r\n')) expect(Buffer.byteLength(line)).toBeLessThanOrEqual(75);
+    expect(lines(vcard)).toContain(`NOTE:Met at the ${event.replace(/,/g, '\\,')}.`);
+  });
+
   test('escapes commas and semicolons in its words, so an event name cannot split a field', () => {
     expect(lines(buildVCard('AAAA', 'open house, Sacramento; 2026'))).toContain('NOTE:Met at the open house\\, Sacramento\\; 2026.');
   });

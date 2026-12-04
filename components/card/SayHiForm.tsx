@@ -1,9 +1,6 @@
 'use client';
 
 // Copyright (c) 2026 Devin Hunt contact@devinhunt.com
-// components/card/SayHiForm.tsx
-// The card's Say hi form. Netlify Forms takes the note and emails it to Devin. Netlify learns the form from
-// public/__forms.html, which must keep the same field names; a test holds the two together.
 
 import { useState, type FormEvent } from 'react';
 import { SITE_BUTTON, SITE_LINK, SITE_TYPE } from '@/components/site/type';

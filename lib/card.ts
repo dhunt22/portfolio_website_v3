@@ -1,6 +1,4 @@
 // Copyright (c) 2026 Devin Hunt contact@devinhunt.com
-// lib/card.ts
-// The contact card at /card: its words, its links, the event it was made for, and the vCard it saves.
 
 export const CARD = {
   givenName: 'Devin',
@@ -13,10 +11,8 @@ export const CARD = {
   site: 'https://devinhunt.com',
 } as const;
 
-/** The event the card is handed out at. The next event changes this one line. */
 export const CARD_EVENT = 'Buehler open house';
 
-/** The work under the card, by portfolio id (owner, 2026-12-03). */
 export const CARD_WORK = ['stan-scribe', 'prison-ej'] as const;
 
 export const CARD_PHOTO = { src: '/images/card/devin-hunt.webp', width: 480, height: 480 } as const;
@@ -25,11 +21,24 @@ export const VCARD_PATH = '/card/devin-hunt.vcf';
 
 const escapeText = (value: string) => value.replace(/[\\,;]/g, (c) => `\\${c}`).replace(/\n/g, '\\n');
 
-/** RFC 2425 folding: no line longer than 75 octets, each continuation starting with a space. */
+const utf8Bytes = (text: string) => new TextEncoder().encode(text).length;
+
+/** Folds a content line so no physical line passes 75 octets, breaking only between characters. */
 function fold(line: string): string {
-  const parts = [line.slice(0, 75)];
-  for (let i = 75; i < line.length; i += 74) parts.push(` ${line.slice(i, i + 74)}`);
-  return parts.join('\r\n');
+  const parts: string[] = [];
+  let part = '';
+  let size = 0;
+  for (const char of line) {
+    const bytes = utf8Bytes(char);
+    if (size + bytes > 75) {
+      parts.push(part);
+      part = ' ';
+      size = 1;
+    }
+    part += char;
+    size += bytes;
+  }
+  return [...parts, part].join('\r\n');
 }
 
 /** A vCard 3.0 for the card. `photo` is the contact photo's JPEG, base64. */
@@ -42,7 +51,7 @@ export function buildVCard(photo: string, event: string = CARD_EVENT): string {
     `TITLE:${escapeText(CARD.title)}`,
     `EMAIL;TYPE=INTERNET,PREF:${CARD.email}`,
     `URL:${CARD.site}`,
-    // Grouped with a label, so Contacts names the link LinkedIn on both iPhone and Android.
+    // Apple's item grouping, so iPhone Contacts labels this link LinkedIn rather than homepage.
     `item1.URL:${CARD.linkedin}`,
     'item1.X-ABLabel:LinkedIn',
     'ADR;TYPE=WORK:;;;Sacramento;CA;;United States',

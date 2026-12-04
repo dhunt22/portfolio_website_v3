@@ -114,7 +114,6 @@ function toolEntry(t: Tool): WorkEntry {
 export const projectEntries = (): WorkEntry[] => PROJECTS.map(projectEntry);
 export const toolEntries = (): WorkEntry[] => TOOLS.map(toolEntry);
 
-/** The home page's Selected work. Entries without their own page open on the portfolio. */
 /** Projects and tools by id, in the order given, each linked to its page or its portfolio entry. */
 export function entriesFor(ids: readonly string[]): WorkEntry[] {
   const all = [...projectEntries(), ...toolEntries()];

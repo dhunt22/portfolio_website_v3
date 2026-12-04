@@ -45,7 +45,6 @@ test('the tools', () => {
   expect(zbudget.summary).toBe('A fast, powerful IWFM model diagnostic and results viewing dashboard with interactive map and charts. Streamlining model review and report generation.');
   const stan = tools[4];
   expect(stan.href).toBe('/stanscribe');
-  // The meta line already says iPhone and iPad (owner, 2026-12-03).
   expect(stan.summary).toBe(
     'An iOS app I built for my grandpa Stan, who is hard of hearing: live captions of the conversation at the table, a color for each speaker, with no internet and no subscription.',
   );

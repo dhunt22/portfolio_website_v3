@@ -1,8 +1,4 @@
 // Copyright (c) 2026 Devin Hunt contact@devinhunt.com
-// scripts/build-card-photo.mjs
-// Crops the headshot (public/images/devin_headshot.JPG) square around the face for the card page and its
-// saved contact. iPhone Contacts shows the contact photo in a circle, so the face sits in the middle.
-// Run: node scripts/build-card-photo.mjs
 
 import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';

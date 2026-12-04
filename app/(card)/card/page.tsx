@@ -1,7 +1,4 @@
 // Copyright (c) 2026 Devin Hunt contact@devinhunt.com
-// app/(card)/card/page.tsx
-// The contact card handed out at events (DESIGN.md › Page blueprints › Card): photo, name, one line, three big
-// buttons on the first screen; two projects and the Say hi form below it.
 
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -29,7 +26,6 @@ export default function CardPage() {
       <ContourBackdrop page="home" watermark />
 
       <section aria-labelledby="name" className={cn(HERO, 'gap-0 pb-16 pt-4 min-[861px]:pt-10')}>
-        {/* A plain img: the photo is already cropped and sized (scripts/build-card-photo.mjs). */}
         <img
           src={CARD_PHOTO.src}
           alt="Devin Hunt"

@@ -7,8 +7,8 @@ import {
 } from '@/hooks/useThemeBackground';
 import { AnimatedContourBackground, BACKDROP_HEIGHT } from '@/components/ui/AnimatedContourBackground';
 
-/** How much of the page colour lies over the plate: quiet for the Stan Scribe pages, watermark for the card. */
 export const VEIL = { quiet: 0.6, watermark: 0.75 } as const;
+export const WATERMARK_ZOOM = 3;
 
 interface ContourBackdropProps {
   /** Which page's landscape plate to render. */
@@ -18,10 +18,6 @@ interface ContourBackdropProps {
    * Stan Scribe pages). A fixed sibling at the same -z-10, later in the DOM, so it paints on top.
    */
   quiet?: boolean;
-  /**
-   * The plate drawn three times larger under a 75% veil, so its contours read as a watermark (the card page,
-   * owner 2026-12-03). The zoom thickens the lines threefold too, which is why the veil is heavier than quiet's.
-   */
   watermark?: boolean;
 }
 
@@ -44,7 +40,7 @@ export function ContourBackdrop({ page, quiet = false, watermark = false }: Cont
         mounted={mounted}
         isMobile={isMobile}
         isDark={isDark}
-        zoom={watermark ? 3 : 1}
+        zoom={watermark ? WATERMARK_ZOOM : 1}
       />
       {(quiet || watermark) && (
         <div

@@ -1,7 +1,4 @@
 // Copyright (c) 2026 Devin Hunt contact@devinhunt.com
-// app/(card)/layout.tsx
-// The contact card's frame (DESIGN.md › Page blueprints › Card): the portfolio's .site scope and type, with
-// only a header that leads back to the home page. No readout strip, nav or footer.
 
 import Link from 'next/link';
 import type { ReactNode } from 'react';
