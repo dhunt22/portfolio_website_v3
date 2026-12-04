@@ -9,3 +9,7 @@
 # a module only runs if it is served as JavaScript, so say so rather than rely on the host's MIME table.
 /_next/static/media/*.mjs
   Content-Type: text/javascript; charset=utf-8
+
+# The card's Save contact file. As a vCard, iPhone Safari opens it straight into Contacts' new-contact sheet.
+/card/devin-hunt.vcf
+  Content-Type: text/vcard; charset=utf-8

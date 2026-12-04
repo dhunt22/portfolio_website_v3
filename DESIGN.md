@@ -103,7 +103,7 @@ Approved 2026-10-25 after three rounds of prototypes (round 3, "C3"). Reference 
 https://claude.ai/artifact/NKpPGPwhhGFPPXEC1eN8GV. Product truth lives in `PRODUCT.md`.
 
 **Scope.** This system governs the portfolio pages: home, portfolio, résumé, project pages, outdoors,
-404. The Stan Scribe pages keep their own type and layout (`components/stanscribe/type.ts`, Newsreader
+404, and the contact card at `/card`. The Stan Scribe pages keep their own type and layout (`components/stanscribe/type.ts`, Newsreader
 and Hanken) as a separate product, at `stanscribe.devinhunt.com` (Light at `/light/`) since 2026-11-11;
 their routes in this repo are still `/stanscribe` and `/stanscribe-light`. Since
 2026-11-01 they take this system's colours through the root tokens; the warm paper palette is gone. Since 2026-10-28 they
@@ -257,6 +257,16 @@ hyphenates rather than pushing the page sideways.
   PDF") beside the interactive California watershed map with project pins; the strip follows the map ·
   band "Experience" and the rest of the résumé as entries. Prints clean (no plate, no strip).
 - **Outdoors (Interests):** the one page where photographs lead; same type, bands and strip.
+- **Card (`/card`, since 2026-12-03):** the page Devin hands out at events, by QR code. A header with
+  only the wordmark and "devinhunt.com →", both leading home; no strip, nav or footer. The first screen,
+  set left like every hero: the headshot (128px, 160px from 861px) with rounded corners, the name in
+  Display, the résumé's line in Lead, what he is looking for in Body, then three rows 56px tall, Save
+  contact (the primary button), Email and LinkedIn (Contact rows). Below, on a band: "Some of my work"
+  (Stan Scribe, then Environmental Justice for Prisons, as home's highlights) and the Say hi form,
+  headed "Met at the {event}? Say hi." The contours are home's plate as a watermark (Backdrop). The
+  page is `noindex`. Save contact opens `/card/devin-hunt.vcf`, a vCard 3.0 with the square photo,
+  which iPhone Safari opens straight into Contacts; the link has no `download` attribute, which would
+  send it to Downloads instead.
 
 ## Elevation & Depth
 
@@ -270,7 +280,9 @@ map controls and a dropdown menu, with `0 1px 2px rgba(13,17,20,.08), 0 8px 24px
 
 Square corners everywhere (`0px`), including buttons. No outlined boxes, no hairline dividers between
 sections, no rounded cards. The recurring forms are the glyphs: closed outlines filled with Worked Tint
-and stroked in ink at 1.1px (non-scaling), dots at 1–1.5px radius, and the model mesh.
+and stroked in ink at 1.1px (non-scaling), dots at 1–1.5px radius, and the model mesh. Two exceptions:
+Stan Scribe's app icon on home keeps iOS's rounding, and the card's headshot has rounded corners
+(20px, 24px from 861px; owner, 2026-12-03).
 
 ## Components
 
@@ -334,7 +346,22 @@ paragraph and the link, in the order every entry uses; the meta never sits above
 `ContourBackdrop` / `AnimatedContourBackground` are kept: per-page plates, pre-paint height pin,
 load-gated fade-in, deferred glow. Added: the clearing mask and the ground-coloured bands. The glow's
 breathe stays as is: 9 bands, fade in 2.2s, hold 1.2s, fade out 2.2s, a band every 2s, opacity only,
-never under reduced motion.
+never under reduced motion. `watermark` (the card only) draws the plate and its glow three times larger
+inside the layer, so the clearing mask keeps its place, under a 75% veil of the ground colour. The zoom
+thickens the lines threefold too, so the veil is heavier than the Stan Scribe pages' 60% (`VEIL`). The
+owner asked for contours "3x zoomed in and less opaque, think watermark" (2026-12-03).
+
+### Contact rows (card)
+Full-width links 56px tall, at most 26rem: the label in Body 500 at left, the value in Label at right
+(`contact@devinhunt.com`, `in/devinthunt ↗`). Save contact is the primary button with a `+`; Email and
+LinkedIn are outlined in ink, 1px, on the ground colour, so they read as buttons over the contours. They
+are the one outlined control on the site.
+
+### Say hi form (card)
+Labels in Label 500 above fields 52px tall, a 1px Survey Grey edge on Basin White, Body text (17px, so
+iPhone does not zoom on focus), and the 2px Water Blue focus ring. Name and Email or phone are
+required; "What should I remember about you?" is not. Sending replaces the form with "Thanks, {first
+name}. I'll write back soon." in Lead. A failed send keeps the form filled and offers the email address.
 
 ### Footer
 One quiet line on a band: "Devin Hunt · Sacramento, California", email, GitHub, LinkedIn. No sitemap,
@@ -386,7 +413,10 @@ no labels.
 | `app/(site)/portfolio/environmental-justice-prisons/page.tsx`, `IndicatorBrowser`, `LazyProjectMap`, `ProjectMap`, `MapControls` | The EEJ page keeps its MapLibre map (`IndicatorBrowser` → `LazyProjectMap` → `ProjectMap` with `MapControls`), restyled to the six roles; the controls carry the one float shadow. It is the only MapLibre map on the site. The four categories are a row of tabs at every width, wrapping to a second row on a narrow phone; under them sit the active tab's full name and its indicators, as a rail with descriptions at `lg` and a wrapping row of names below it. Since 2026-11-16 the toolbar has no Reset view button (the owner's call), is only as wide as its controls, and keeps 4px of card around them. |
 | `app/(site)/resume/page.tsx`, `components/resume/*` | The résumé opening beside `WatershedMap` (fed by `resumeMap()`), then the rest on a band. `ResumeSection`, `ExperienceItem` and `SkillsList` are restyled to entries. |
 | `app/(site)/interests/page.tsx`, `InterestSection` | Restyled to bands; photos stay. The nav label is Outdoors; the URL stays `/interests`. |
-| `ContourBackdrop`, `AnimatedContourBackground`, plates, `useThemeBackground` | Kept unchanged; each page passes its plate. The clearing mask and the bands live in `globals.css` under `.site`. |
+| `ContourBackdrop`, `AnimatedContourBackground`, plates, `useThemeBackground` | Kept unchanged; each page passes its plate. The clearing mask and the bands live in `globals.css` under `.site`. Since 2026-12-03 `ContourBackdrop` takes `watermark`, and `AnimatedContourBackground` draws its plates and glow in one inner layer that takes a `zoom`. `VEIL` holds the two veil strengths. |
+| `app/(card)/`, `lib/card.ts`, `components/card/SayHiForm.tsx` | The card. `app/(card)/layout.tsx` is its frame (`.site`, Public Sans, skip link, header, main). `card/page.tsx` is the page, and `card/devin-hunt.vcf/route.ts` writes the vCard at build time (`force-static`). `lib/card.ts` holds the words, the links, `CARD_EVENT`, `CARD_WORK` and `buildVCard` (CRLF lines, folded at 75 octets, text escaped). `entriesFor` in `lib/site/work.ts` picks the work by id, as `highlightEntries` does. |
+| `public/__forms.html`, `public/_headers`, `netlify.toml` | Netlify Forms learns the Say hi form from `__forms.html` at deploy, and the form posts there in the background; a test keeps its field names the same as the component's. A hidden `subject` sets the email's subject to "Met at the {event}: {name}", and `bot-field` is the honeypot. `_headers` serves the vCard as `text/vcard`. The subdomain sends `/card/*` back to devinhunt.com. |
+| `scripts/build-card-photo.mjs` | Crops `scripts/card-photo/devin_headshot.JPG` (kept out of `public/`, so the original is not served) square around the face into `public/images/card/`: a 480px WebP for the page and a 600px JPEG for the vCard. |
 | `lib/portfolio-data.ts` | Each project gained `summary`, `place`, `glyph` (`GlyphSpec`), and a `location` (approximate) or a `readout`. Adds `TOOLS` and `HIGHLIGHTS`. |
 | `public/data/` | `cuyama_subbasin.geojson` and `yuba_subbasins.geojson` (B118) restored from git history. |
 | `__tests__/site/` | Tests for the chrome, each portfolio page, the readout, geometry, glyphs, entries, the map, `cn()` and the tokens; `tokens.test.ts` reads `globals.css` and `app/fonts/site.ts`. |
@@ -423,3 +453,4 @@ ignore; its remaining findings are listed here.
 | Wordmark at 1.125rem | `SiteHeader` | The one named size outside the six roles; Navigation sets it (700, 1.125rem). It is a logotype, not text in a role. |
 | EEJ map popups keep pre-redesign styling | `lib/maps/mapUtils.ts` | The popups keep their inline sizes and greys. They are out of scope for this redesign and listed for a later pass. |
 | EEJ resting strip is a label | EEJ page | The strip rests on the label "Prisons · 1,865 across the United States" rather than the page's plate, because the page is about that dataset. A second exception beside the résumé's Home base. |
+| Inspector `text-shadow`, `few-pictures`, `still-page` (FAIL), `no-footage`, `off-centre` (WARN, 120px left, 136px right at 1440) | Card | The same findings as every portfolio page, kept for the same reasons. The owner asked for a business card, "tasteful and dead-simple", not a portfolio: one photo and two entries are the whole of it. |

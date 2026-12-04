@@ -253,12 +253,20 @@ describe('Netlify routing', () => {
     }
   });
 
-  test('the portfolio is not served a second time on the subdomain', () => {
-    const routes = readdirSync(join(ROOT, 'app', '(site)'), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+  test('the portfolio and the contact card are not served a second time on the subdomain', () => {
+    const routes = ['(site)', '(card)'].flatMap((group) =>
+      readdirSync(join(ROOT, 'app', group), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name),
+    );
+    expect(routes).toContain('card');
     expect(routes.length).toBeGreaterThan(0);
     for (const route of routes) {
       expect(rules).toContainEqual({ from: `${SUBDOMAIN}/${route}/*`, to: `https://devinhunt.com/${route}/:splat`, status: '301', force: 'true' });
     }
+  });
+
+  test('the card’s contact file is served as a vCard, which iPhone Safari opens in Contacts', () => {
+    const headers = readFileSync(join(ROOT, 'public', '_headers'), 'utf8');
+    expect(headers).toContain('/card/devin-hunt.vcf\n  Content-Type: text/vcard; charset=utf-8');
   });
 
   test('only the production build links to the subdomain', () => {

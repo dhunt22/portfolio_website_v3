@@ -54,6 +54,8 @@ interface AnimatedContourBackgroundProps {
    * breathe rolls in smoothly from a settled backdrop. Defaults to 2000 ms.
    */
   glowDelayMs?: number;
+  /** Draw the plate and its glow this many times larger, from the centre. The layer and its clearing mask keep their size. */
+  zoom?: number;
 }
 
 /**
@@ -101,6 +103,7 @@ export function AnimatedContourBackground({
   isMobile = false,
   isDark = false,
   glowDelayMs = 2000,
+  zoom = 1,
 }: AnimatedContourBackgroundProps) {
   const reducedMotion = useReducedMotion();
   const [glowMarkup, setGlowMarkup] = useState<string | null>(null);
@@ -483,41 +486,43 @@ export function AnimatedContourBackground({
       style={{ height: BACKDROP_HEIGHT }}
       aria-hidden="true"
     >
-      {hasMobilePlates ? (
-        <>
-          {/* Mobile portrait plates (< md); orientation stays display-gated
-              (it cannot toggle interactively), themes use plateClass gating. */}
-          <div className="md:hidden">
-            <div className={plateClass('light')} style={plateStyle(lightPlateMobile as string)} />
-            <div className={plateClass('dark')} style={plateStyle(darkPlateMobile as string)} />
-          </div>
-          {/* Desktop landscape plates (≥ md). */}
-          <div className="hidden md:block">
+      <div className="absolute inset-0" style={zoom === 1 ? undefined : { transform: `scale(${zoom})` }}>
+        {hasMobilePlates ? (
+          <>
+            {/* Mobile portrait plates (< md); orientation stays display-gated
+                (it cannot toggle interactively), themes use plateClass gating. */}
+            <div className="md:hidden">
+              <div className={plateClass('light')} style={plateStyle(lightPlateMobile as string)} />
+              <div className={plateClass('dark')} style={plateStyle(darkPlateMobile as string)} />
+            </div>
+            {/* Desktop landscape plates (≥ md). */}
+            <div className="hidden md:block">
+              <div className={plateClass('light')} style={plateStyle(lightPlate)} />
+              <div className={plateClass('dark')} style={plateStyle(darkPlate)} />
+            </div>
+          </>
+        ) : (
+          <>
+            {/* Static plate — two CSS-themed background-image layers. Until the
+                crossfade upgrade, the browser only fetches the visible one
+                (display:none background-images are never requested). */}
             <div className={plateClass('light')} style={plateStyle(lightPlate)} />
             <div className={plateClass('dark')} style={plateStyle(darkPlate)} />
-          </div>
-        </>
-      ) : (
-        <>
-          {/* Static plate — two CSS-themed background-image layers. Until the
-              crossfade upgrade, the browser only fetches the visible one
-              (display:none background-images are never requested). */}
-          <div className={plateClass('light')} style={plateStyle(lightPlate)} />
-          <div className={plateClass('dark')} style={plateStyle(darkPlate)} />
-        </>
-      )}
-      {/* Animated glow — inlined on top only when motion is allowed AND the
-          reveal delay has elapsed, so the static plate owns the first frames.
-          glowHtml is memoized: a fresh wrapper object per render makes React
-          re-apply innerHTML, destroying the GSAP-animated DOM (see above). */}
-      {glowActive ? (
-        <div
-          ref={glowDivRef}
-          style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
-          // Trusted first-party static asset (generated glow overlay).
-          dangerouslySetInnerHTML={glowHtml}
-        />
-      ) : null}
+          </>
+        )}
+        {/* Animated glow — inlined on top only when motion is allowed AND the
+            reveal delay has elapsed, so the static plate owns the first frames.
+            glowHtml is memoized: a fresh wrapper object per render makes React
+            re-apply innerHTML, destroying the GSAP-animated DOM (see above). */}
+        {glowActive ? (
+          <div
+            ref={glowDivRef}
+            style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
+            // Trusted first-party static asset (generated glow overlay).
+            dangerouslySetInnerHTML={glowHtml}
+          />
+        ) : null}
+      </div>
     </div>
   );
 }

@@ -7,6 +7,9 @@ import {
 } from '@/hooks/useThemeBackground';
 import { AnimatedContourBackground, BACKDROP_HEIGHT } from '@/components/ui/AnimatedContourBackground';
 
+export const VEIL = { quiet: 0.6, watermark: 0.75 } as const;
+export const WATERMARK_ZOOM = 3;
+
 interface ContourBackdropProps {
   /** Which page's landscape plate to render. */
   page: PlatePage;
@@ -15,6 +18,7 @@ interface ContourBackdropProps {
    * Stan Scribe pages). A fixed sibling at the same -z-10, later in the DOM, so it paints on top.
    */
   quiet?: boolean;
+  watermark?: boolean;
 }
 
 /**
@@ -22,7 +26,7 @@ interface ContourBackdropProps {
  * pages themselves stay server components. Resolves the theme-specific plate
  * and hands it to the fixed inlining layer.
  */
-export function ContourBackdrop({ page, quiet = false }: ContourBackdropProps) {
+export function ContourBackdrop({ page, quiet = false, watermark = false }: ContourBackdropProps) {
   const { lightPlate, darkPlate, lightPlateMobile, darkPlateMobile, glowSrc, mounted, isMobile, isDark } =
     useThemeBackground(PLATE_PRESETS[page]);
   return (
@@ -36,12 +40,13 @@ export function ContourBackdrop({ page, quiet = false }: ContourBackdropProps) {
         mounted={mounted}
         isMobile={isMobile}
         isDark={isDark}
+        zoom={watermark ? WATERMARK_ZOOM : 1}
       />
-      {quiet && (
+      {(quiet || watermark) && (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed left-0 right-0 top-0 -z-10 bg-background opacity-60 print:hidden"
-          style={{ height: BACKDROP_HEIGHT }}
+          className="pointer-events-none fixed left-0 right-0 top-0 -z-10 bg-background print:hidden"
+          style={{ height: BACKDROP_HEIGHT, opacity: watermark ? VEIL.watermark : VEIL.quiet }}
         />
       )}
     </>

@@ -3,6 +3,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { VEIL } from '@/components/ui/ContourBackdrop';
 
 const css = fs.readFileSync(path.join(process.cwd(), 'app/globals.css'), 'utf8');
 
@@ -62,12 +63,7 @@ const plate = (theme: 'light' | 'dark') => {
   return { lines, opacity: group * strongest };
 };
 
-const veil = () => {
-  const source = fs.readFileSync(path.join(process.cwd(), 'components/ui/ContourBackdrop.tsx'), 'utf8');
-  const strength = source.match(/bg-background opacity-(\d+)/)?.[1];
-  if (!strength) throw new Error('the quiet veil has no opacity class');
-  return Number(strength) / 100;
-};
+const veil = () => VEIL.quiet;
 
 const bandAlpha = (selector: string) => {
   const plain = css.replace(/\/\*[\s\S]*?\*\//g, '');

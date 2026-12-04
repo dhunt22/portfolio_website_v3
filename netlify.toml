@@ -100,6 +100,12 @@
   force = true
 
 [[redirects]]
+  from = "https://stanscribe.devinhunt.com/card/*"
+  to = "https://devinhunt.com/card/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "https://stanscribe.devinhunt.com/interests/*"
   to = "https://devinhunt.com/interests/:splat"
   status = 301
