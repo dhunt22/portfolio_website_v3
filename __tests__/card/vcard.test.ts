@@ -53,6 +53,7 @@ describe('the saved contact', () => {
 
   test('escapes commas and semicolons in its words, so an event name cannot split a field', () => {
     expect(lines(buildVCard('AAAA', 'open house, Sacramento; 2026'))).toContain('NOTE:Met at the open house\\, Sacramento\\; 2026.');
+    expect(lines(buildVCard('AAAA', 'one\r\ntwo\rthree\nfour'))).toContain('NOTE:Met at the one\\ntwo\\nthree\\nfour.');
   });
 
   test('is served at /card/devin-hunt.vcf as text/vcard, with the contact photo inside', async () => {

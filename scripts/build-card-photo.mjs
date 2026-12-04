@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const PUBLIC = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
-const SOURCE = join(PUBLIC, 'images', 'devin_headshot.JPG');
+const SOURCE = join(dirname(fileURLToPath(import.meta.url)), 'card-photo', 'devin_headshot.JPG');
 const FACE = { left: 5, top: 300, width: 820, height: 820 };
 
 mkdirSync(join(PUBLIC, 'images', 'card'), { recursive: true });

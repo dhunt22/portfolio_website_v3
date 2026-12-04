@@ -19,7 +19,7 @@ export const CARD_PHOTO = { src: '/images/card/devin-hunt.webp', width: 480, hei
 export const CONTACT_PHOTO = '/images/card/devin-hunt-contact.jpg';
 export const VCARD_PATH = '/card/devin-hunt.vcf';
 
-const escapeText = (value: string) => value.replace(/[\\,;]/g, (c) => `\\${c}`).replace(/\n/g, '\\n');
+const escapeText = (value: string) => value.replace(/[\\,;]/g, (c) => `\\${c}`).replace(/\r\n|\r|\n/g, '\\n');
 
 const utf8Bytes = (text: string) => new TextEncoder().encode(text).length;
 

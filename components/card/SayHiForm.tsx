@@ -2,7 +2,7 @@
 
 // Copyright (c) 2026 Devin Hunt contact@devinhunt.com
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { SITE_BUTTON, SITE_LINK, SITE_TYPE } from '@/components/site/type';
 import { CARD } from '@/lib/card';
 import { cn } from '@/lib/utils';
@@ -18,6 +18,11 @@ const FIELD =
 
 export function SayHiForm({ event }: { event: string }) {
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
+  const thanks = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (status.kind === 'sent') thanks.current?.focus();
+  }, [status.kind]);
 
   async function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -29,13 +34,14 @@ export function SayHiForm({ event }: { event: string }) {
       const res = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        signal: AbortSignal.timeout(15000),
         body: new URLSearchParams({
           'form-name': FORM_NAME,
           name,
           contact: field('contact'),
           remember: field('remember'),
           event,
-          subject: `Met at the ${event}: ${name}`,
+          subject: name ? `Met at the ${event}: ${name}` : `Met at the ${event}`,
           'bot-field': field('bot-field'),
         }).toString(),
       });
@@ -46,11 +52,15 @@ export function SayHiForm({ event }: { event: string }) {
   }
 
   if (status.kind === 'sent') {
-    return <p role="status" className={cn(SITE_TYPE.lead, 'mt-8')}>Thanks, {status.firstName}. I’ll write back soon.</p>;
+    return (
+      <p ref={thanks} tabIndex={-1} role="status" className={cn(SITE_TYPE.lead, 'mt-8 outline-none')}>
+        {status.firstName ? `Thanks, ${status.firstName}.` : 'Thanks.'} I’ll write back soon.
+      </p>
+    );
   }
 
   return (
-    <form name={FORM_NAME} method="POST" action={ENDPOINT} onSubmit={send} className="mt-8 grid max-w-xl gap-5">
+    <form name={FORM_NAME} method="POST" onSubmit={send} className="mt-8 grid max-w-xl gap-5">
       <input type="hidden" name="form-name" value={FORM_NAME} />
       <input type="hidden" name="event" value={event} />
       <input type="hidden" name="subject" value={`Met at the ${event}`} />
@@ -67,11 +77,11 @@ export function SayHiForm({ event }: { event: string }) {
         Email or phone
         <input name="contact" autoComplete="email" required className={cn(FIELD, 'min-h-13')} />
       </label>
-      <label className={LABEL}>
-        What should I remember about you?
+      <div className={LABEL}>
+        <label htmlFor="remember">What should I remember about you?</label>
         <span id="remember-hint" className="-mt-1 font-normal text-ink-muted">What we talked about, or what you work on.</span>
-        <textarea name="remember" rows={4} aria-describedby="remember-hint" className={cn(FIELD, 'py-3')} />
-      </label>
+        <textarea id="remember" name="remember" rows={4} aria-describedby="remember-hint" className={cn(FIELD, 'py-3')} />
+      </div>
       {status.kind === 'failed' && (
         <p role="alert" className={SITE_TYPE.body}>
           That didn’t send. Try again, or email me at{' '}

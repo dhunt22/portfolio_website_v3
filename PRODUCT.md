@@ -91,7 +91,7 @@ it (AIIWFM, tested Python automation for IWFM workflows, the firm's AI Innovator
 ## Evidence on Hand
 
 - Devin's own photographs: headshots (`public/images/devin_businessCasualCrag.webp`; and
-  `devin_headshot.JPG`, the card's and the vCard's photo), exploration,
+  `scripts/card-photo/devin_headshot.JPG`, the source of the card's and the vCard's photo), exploration,
   fishing, mycology, photography, bicycle kitchen (`public/images/`).
 - Real project figures and maps: Antelope Valley, Modesto infiltration, Yuba recharge suitability,
   vacancy fee, Sacramento water purveyors, Cuyama Valley SRTM (`public/images/`).

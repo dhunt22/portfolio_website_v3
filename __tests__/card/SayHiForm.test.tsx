@@ -5,8 +5,8 @@ import { SayHiForm } from '@/components/card/SayHiForm';
 
 const EVENT = 'Buehler open house';
 
-const fill = () => {
-  fireEvent.change(screen.getByLabelText('Your name'), { target: { value: ' Jane Rivera ' } });
+const fill = (name = ' Jane Rivera ') => {
+  fireEvent.change(screen.getByLabelText('Your name'), { target: { value: name } });
   fireEvent.change(screen.getByLabelText('Email or phone'), { target: { value: 'jane@example.com' } });
   fireEvent.change(screen.getByLabelText(/What should I remember about you\?/), { target: { value: 'Recharge in Yolo County.' } });
   fireEvent.submit(screen.getByRole('button', { name: 'Say hi' }).closest('form')!);
@@ -23,6 +23,7 @@ test('asks for a name, a way to reach them, and something to remember them by', 
   const remember = screen.getByLabelText(/What should I remember about you\?/);
   expect(remember.tagName).toBe('TEXTAREA');
   expect(remember).not.toBeRequired();
+  expect(remember).toHaveAccessibleName('What should I remember about you?');
   expect(remember).toHaveAccessibleDescription('What we talked about, or what you work on.');
 });
 
@@ -30,10 +31,13 @@ test('sends the note to Netlify Forms, with the event in the subject line and th
   global.fetch = jest.fn().mockResolvedValue({ ok: true } as Response);
   render(<SayHiForm event={EVENT} />);
   fill();
-  await screen.findByText('Thanks, Jane. I’ll write back soon.');
+  const thanks = await screen.findByText('Thanks, Jane. I’ll write back soon.');
+  // The form and its focused button are gone, so focus moves to the thanks and a screen reader reads it.
+  expect(thanks).toHaveFocus();
   const [url, init] = (global.fetch as jest.Mock).mock.calls[0];
   expect(url).toBe('/__forms.html');
   expect(init.method).toBe('POST');
+  expect(init.signal).toBeInstanceOf(AbortSignal);
   expect(init.headers).toEqual({ 'Content-Type': 'application/x-www-form-urlencoded' });
   expect(Object.fromEntries(new URLSearchParams(init.body))).toEqual({
     'form-name': 'say-hi',
@@ -45,6 +49,24 @@ test('sends the note to Netlify Forms, with the event in the subject line and th
     'bot-field': '',
   });
   expect(screen.queryByRole('button', { name: 'Say hi' })).toBeNull();
+});
+
+test('a name of only spaces still sends, with a plain thanks and the event alone in the subject', async () => {
+  global.fetch = jest.fn().mockResolvedValue({ ok: true } as Response);
+  render(<SayHiForm event={EVENT} />);
+  fill('   ');
+  await screen.findByText('Thanks. I’ll write back soon.');
+  const [, init] = (global.fetch as jest.Mock).mock.calls[0];
+  expect(new URLSearchParams(init.body).get('subject')).toBe(`Met at the ${EVENT}`);
+});
+
+test('a send that hangs on a weak signal gives up after 15 seconds and offers the email address', async () => {
+  const timeout = jest.spyOn(AbortSignal, 'timeout');
+  global.fetch = jest.fn().mockRejectedValue(new DOMException('The operation timed out.', 'TimeoutError'));
+  render(<SayHiForm event={EVENT} />);
+  fill();
+  await screen.findByRole('alert');
+  expect(timeout).toHaveBeenCalledWith(15000);
 });
 
 test.each([
@@ -61,11 +83,11 @@ test.each([
   await waitFor(() => expect(screen.getByRole('button', { name: 'Say hi' })).toBeEnabled());
 });
 
-test('without JavaScript it still posts to Netlify, with the event as the subject', () => {
+test('without JavaScript it posts to the card itself, which Netlify answers with its own thank-you page', () => {
   const { container } = render(<SayHiForm event={EVENT} />);
   const form = container.querySelector('form')!;
   expect(form).toHaveAttribute('method', 'POST');
-  expect(form).toHaveAttribute('action', '/__forms.html');
+  expect(form).not.toHaveAttribute('action');
   expect(form.querySelector('input[name="form-name"]')).toHaveValue('say-hi');
   expect(form.querySelector('input[name="subject"]')).toHaveValue(`Met at the ${EVENT}`);
 });
