@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Forms</title>
+</head>
+<body>
+<!-- Netlify reads this file at deploy to learn the card's Say hi form (components/card/SayHiForm.tsx), which posts here. Keep the field names the same as the component's. -->
+<form name="say-hi" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="say-hi">
+  <input type="hidden" name="event">
+  <input type="hidden" name="subject" data-remove-prefix>
+  <input name="bot-field">
+  <input name="name">
+  <input name="contact">
+  <textarea name="remember"></textarea>
+</form>
+</body>
+</html>
