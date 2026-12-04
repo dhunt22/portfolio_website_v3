@@ -16,6 +16,9 @@ Next.js 16 App Router (Turbopack) with static export, React 19, Tailwind 4, Jest
   Digital Services Act) is the exception: the apps do not show it, so its words are written here, in
   `content/stanscribe-site/labels.html`. One page covers both apps, and Light's address is `/labels/#light`.
   Every sentence on it is a public claim the owner approved, so change its words only when he says so.
+- The contact card (`/card`, `app/(card)/`) is a portfolio page with its own frame: the `.site` scope and only a
+  header. Its Say hi form posts to Netlify Forms through `public/__forms.html`, whose field names must match
+  `components/card/SayHiForm.tsx` (a test checks). The event it names is `CARD_EVENT` in `lib/card.ts`.
 - Stan Scribe must not pick up portfolio styles: no `.site`, `components/site/` or `text-site-*` there.
   It shares only the colours, through the root tokens in `app/globals.css`.
 - Route groups do not change URLs. The 404 (`app/not-found.tsx`) wraps itself in `SiteChrome`.

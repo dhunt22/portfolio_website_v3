@@ -115,14 +115,17 @@ export const projectEntries = (): WorkEntry[] => PROJECTS.map(projectEntry);
 export const toolEntries = (): WorkEntry[] => TOOLS.map(toolEntry);
 
 /** The home page's Selected work. Entries without their own page open on the portfolio. */
-export function highlightEntries(): WorkEntry[] {
+/** Projects and tools by id, in the order given, each linked to its page or its portfolio entry. */
+export function entriesFor(ids: readonly string[]): WorkEntry[] {
   const all = [...projectEntries(), ...toolEntries()];
-  return HIGHLIGHTS.map((id) => {
+  return ids.map((id) => {
     const entry = all.find((e) => e.id === id);
-    if (!entry) throw new Error(`Unknown highlight: ${id}`);
+    if (!entry) throw new Error(`Unknown entry: ${id}`);
     return { ...entry, href: entry.soon ? undefined : entry.href ?? `/portfolio#${entry.id}` };
   });
 }
+
+export const highlightEntries = (): WorkEntry[] => entriesFor(HIGHLIGHTS);
 
 /** The prisons drawn large for the home page's lead. */
 export const prisonsFigure = (): GlyphShape => pointsGlyph(contiguousPrisonPoints(), { w: 640, h: 380, r: 1.5, pad: 6 });

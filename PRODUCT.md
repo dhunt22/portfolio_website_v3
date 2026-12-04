@@ -13,7 +13,9 @@ Two products share this repository today, with different audiences.
 **devinhunt.com (the portfolio).** Three audiences, none ranked above the others:
 
 - Employers and recruiters hiring for water resources or AI roles, reading the resume and portfolio.
-  Devin's ideal next position is in AI development and company operations (confirmed 2026-10-25).
+  Devin's ideal next position is in AI development and company operations (confirmed 2026-10-25). The
+  card says it publicly, in his words: "Looking for my next role in AI development or water resources."
+  (2026-12-03).
 - Water agencies, districts and firms evaluating project work.
 - Peers and community: other engineers, the AI Innovators forum, and people curious about the work and
   interests.
@@ -46,7 +48,9 @@ it (AIIWFM, tested Python automation for IWFM workflows, the firm's AI Innovator
   Colorado State University (`lib/portfolio-data.ts`, nine projects).
 - The resume is also a PDF (`public/data/Resume_DevinHunt_Jun2026.pdf`), and the page prints cleanly.
 - Contact routes that exist: contact@devinhunt.com, LinkedIn, GitHub. Stan Scribe support:
-  stanscribe@devinhunt.com.
+  stanscribe@devinhunt.com. The contact card at `devinhunt.com/card` (since 2026-12-03, made for the
+  Buehler open house) adds a vCard and a Say hi form that Netlify Forms emails to Devin. The form works
+  only with form detection on in the Netlify dashboard and an email notification set for the `say-hi` form.
 
 ## Capabilities and Constraints
 
@@ -86,7 +90,8 @@ it (AIIWFM, tested Python automation for IWFM workflows, the firm's AI Innovator
 
 ## Evidence on Hand
 
-- Devin's own photographs: headshot (`public/images/devin_businessCasualCrag.webp`), exploration,
+- Devin's own photographs: headshots (`public/images/devin_businessCasualCrag.webp`; and
+  `devin_headshot.JPG`, the card's and the vCard's photo), exploration,
   fishing, mycology, photography, bicycle kitchen (`public/images/`).
 - Real project figures and maps: Antelope Valley, Modesto infiltration, Yuba recharge suitability,
   vacancy fee, Sacramento water purveyors, Cuyama Valley SRTM (`public/images/`).

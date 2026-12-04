@@ -298,7 +298,7 @@ export const TOOLS: Tool[] = [
     id: 'stan-scribe',
     title: 'Stan Scribe',
     meta: 'iPhone and iPad',
-    summary: 'An iPhone and iPad app I built for my grandpa Stan, who is hard of hearing: live captions of the conversation at the table, a color for each speaker, with no internet and no subscription.',
+    summary: 'An iOS app I built for my grandpa Stan, who is hard of hearing: live captions of the conversation at the table, a color for each speaker, with no internet and no subscription.',
     content: ['My grandpa Stan is hard of hearing. With live captions at dinner he could keep up and answer, but the app my parents found charged a monthly fee and needed the internet for its best captions. So I used AI to build one that works offline and costs as little as I could manage: a free edition, and a full one you pay for once.'],
     glyph: { kind: 'captions' },
     icon: APP_ICONS.scribe.src,

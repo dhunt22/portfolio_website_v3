@@ -1,4 +1,4 @@
-import { formatYears, highlightEntries, projectEntries, toolEntries } from '@/lib/site/work';
+import { entriesFor, formatYears, highlightEntries, projectEntries, toolEntries } from '@/lib/site/work';
 import { findCopyViolations } from '@/test-utils/stanscribe';
 
 const field = (entry: { reading: { fields: { label: string; value: string }[] } }, label: string) =>
@@ -45,8 +45,9 @@ test('the tools', () => {
   expect(zbudget.summary).toBe('A fast, powerful IWFM model diagnostic and results viewing dashboard with interactive map and charts. Streamlining model review and report generation.');
   const stan = tools[4];
   expect(stan.href).toBe('/stanscribe');
+  // The meta line already says iPhone and iPad (owner, 2026-12-03).
   expect(stan.summary).toBe(
-    'An iPhone and iPad app I built for my grandpa Stan, who is hard of hearing: live captions of the conversation at the table, a color for each speaker, with no internet and no subscription.',
+    'An iOS app I built for my grandpa Stan, who is hard of hearing: live captions of the conversation at the table, a color for each speaker, with no internet and no subscription.',
   );
   // The same claim as the story on Stan Scribe's own page: the other app needed the internet for its best captions.
   expect(stan.content).toEqual([
@@ -63,4 +64,12 @@ test('the five home highlights, in order, with where each one goes', () => {
     ['ZBudget Dashboards', undefined],
     ['Stan Scribe', '/stanscribe'],
   ]);
+});
+
+test('entriesFor picks entries by id, in the order asked, linking each as the highlights do', () => {
+  expect(entriesFor(['stan-scribe', 'prison-ej']).map((e) => [e.name, e.href])).toEqual([
+    ['Stan Scribe', '/stanscribe'],
+    ['Environmental Justice For Prisons', '/portfolio/environmental-justice-prisons'],
+  ]);
+  expect(() => entriesFor(['no-such-entry'])).toThrow('Unknown entry: no-such-entry');
 });
