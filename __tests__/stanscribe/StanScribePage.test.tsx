@@ -102,7 +102,10 @@ test('presents both apps, with the comparison at #light', () => {
   expect(within(light).getByRole('table')).toBeInTheDocument();
   expect(light.textContent).toMatch(/Both caption offline, with speaker colors and names\. Stan Scribe captions 30 languages and Stan Scribe Light 25\./);
   expect(light.textContent).not.toMatch(/in-app purchases/);
-  expect(light.textContent).toMatch(/Not sure\? Start with Light\./);
+  // Since the 7-day trial the comparison sends people to Stan Scribe, not to Light (owner, 2026-12-10).
+  expect(light.textContent).not.toMatch(/Not sure/);
+  expect(within(light).getByRole('link', { name: 'Download Stan Scribe on the App Store' })).toHaveAttribute('href', APPS.scribe.appStoreUrl);
+  expect(within(light).queryByRole('link', { name: 'Download Stan Scribe Light on the App Store' })).toBeNull();
 });
 
 test('images have alt text and headings are in order', () => {

@@ -79,12 +79,13 @@ test('the hang length is set once, on the card, and the picture and Help under i
   expect(next.className).toContain('pt-[calc(var(--hang)_+_3rem)]');
 });
 
-test('the comparison: one line, the table, and where to go if unsure', () => {
+test('the comparison: one line, the table, then straight to Stan Scribe', () => {
   const page = renderPage();
   const compare = page.querySelector<HTMLElement>('#compare')!;
   expect(compare.textContent).toMatch(/Both caption offline, with speaker colors and names\. Stan Scribe captions 30 languages and Stan Scribe Light 25\./);
   expect(within(compare).getByRole('table')).toBeInTheDocument();
-  expect(compare.textContent).toMatch(/Not sure\? Start with Light\./);
+  expect(compare.textContent).not.toMatch(/Not sure/);
+  expect(compare.querySelector('[role="region"] + div a')?.textContent).toMatch(/^See everything in Stan Scribe/);
 });
 
 test('link previews name the site Stan Scribe', () => {

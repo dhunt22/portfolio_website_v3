@@ -41,7 +41,7 @@ import { BAND, BAND_COLUMN, BANDS, COLUMN, Section } from '@/components/stanscri
 import { TYPE } from '@/components/stanscribe/type';
 import { ContourBackdrop } from '@/components/ui/ContourBackdrop';
 import { HeroLoadIn } from '@/components/ui/HeroLoadIn';
-import { BOTH_APPS_SHARE, LIGHT_NOT_SURE, SHOTS, SITE_NAME, SOCIAL_IMAGE, pageHref, pageUrl, type ShotImage } from '@/lib/stanscribe';
+import { BOTH_APPS_SHARE, SHOTS, SITE_NAME, SOCIAL_IMAGE, pageHref, pageUrl, type ShotImage } from '@/lib/stanscribe';
 import { cn } from '@/lib/utils';
 
 const TITLE = 'Stan Scribe: live captions for every voice';
@@ -259,9 +259,7 @@ export default function StanScribePage() {
           <div className={COLUMN}>
             <p className={TYPE.lead}>{BOTH_APPS_SHARE}</p>
             <ComparisonTable className="mt-8" />
-            <p className={cn(TYPE.body, 'mt-6')}>
-              <strong className="font-semibold text-ink-strong">Not sure?</strong> {LIGHT_NOT_SURE}
-            </p>
+            <DownloadBlock app="scribe" className="mt-8 items-start text-left" />
           </div>
         </Section>
 

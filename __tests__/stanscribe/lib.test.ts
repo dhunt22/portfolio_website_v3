@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { APP_ICONS, APP_STORE_BADGE, APPS, BOTH_APPS_SHARE, FAVICONS, LANGUAGES, LIGHT_NOT_SURE, LIGHT_SUMMARY, SHOTS, SITE_NAME, SOCIAL_IMAGE } from '@/lib/stanscribe';
+import { APP_ICONS, APP_STORE_BADGE, APPS, BOTH_APPS_SHARE, FAVICONS, LANGUAGES, LIGHT_SUMMARY, SHOTS, SITE_NAME, SOCIAL_IMAGE } from '@/lib/stanscribe';
 import { answerText, faq } from '@/lib/stanscribe-faq';
 import { findCopyViolations } from '@/test-utils/stanscribe';
 
@@ -68,9 +68,8 @@ describe('lib/stanscribe', () => {
 
   test('the shared lines are short and follow the brief', () => {
     expect(BOTH_APPS_SHARE).toBe('Both caption offline, with speaker colors and names. Stan Scribe captions 30 languages and Stan Scribe Light 25.');
-    expect(LIGHT_NOT_SURE).toBe('Start with Light.');
     expect(LIGHT_SUMMARY).toBe('The same live captions and speaker colors as Stan Scribe, made simpler: one speech model, a black or a white page, and a smaller download.');
-    expect(findCopyViolations(`${BOTH_APPS_SHARE} ${LIGHT_NOT_SURE} ${LIGHT_SUMMARY}`)).toEqual([]);
+    expect(findCopyViolations(`${BOTH_APPS_SHARE} ${LIGHT_SUMMARY}`)).toEqual([]);
   });
 
   test('Stan Scribe captions 30 languages and Light 25, the same less five, in alphabetical order', () => {

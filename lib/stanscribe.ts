@@ -150,8 +150,6 @@ export const LIGHT_SUMMARY =
 /** Above the comparison table, which lists only the differences. */
 export const BOTH_APPS_SHARE = 'Both caption offline, with speaker colors and names. Stan Scribe captions 30 languages and Stan Scribe Light 25.';
 
-/** Follows a bold "Not sure?". */
-export const LIGHT_NOT_SURE = 'Start with Light.';
 
 const LIGHT_LANGUAGES = [
   'Bulgarian', 'Croatian', 'Czech', 'Danish', 'Dutch', 'English', 'Estonian', 'Finnish', 'French',
