@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Devin Hunt contact@devinhunt.com
 
-import { APPS, LANGUAGES, pageHref, type AppKey } from '@/lib/stanscribe';
+import { APPS, LANGUAGES, SCRIBE_ONLY_LANGUAGES, pageHref, type AppKey } from '@/lib/stanscribe';
 
 /** A run of an answer's words, or a run that is also a link. */
 export type AnswerPart = string | { text: string; href: string };
@@ -20,6 +20,17 @@ const accuracy = (app: AppKey): FaqItem => ({
     `The captions come from ${app === 'light' ? 'an open speech model that runs' : 'open speech models that run'} on your iPhone or iPad, credited by name on the `,
     { text: 'Acknowledgements page', href: pageHref(app, 'acknowledgements') },
     `. Captions are automatic, so they can be wrong, especially with background noise, accents, people talking over each other, and names. Please don’t rely on them for emergencies, or for medical, legal or safety decisions. ${APPS[app].name} is not a medical device and doesn’t replace a professional interpreter or captioner.`,
+  ],
+});
+
+const listed = (items: string[]): string => `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
+
+const WHICH_LANGUAGES = 'Which languages does it caption?';
+
+const supportPageBestCaptions = (app: AppKey): FaqItem => ({
+  question: 'How do I get the best captions in my language?',
+  answer: [
+    `In ${APPS[app].name}, open More, then Settings, and pick the language being spoken under Language. Auto suits conversations that switch between languages. If the captions come out in the wrong language or as wrong words, pick the language.`,
   ],
 });
 
@@ -56,7 +67,7 @@ const scribe = (): FaqItem[] => [
   },
   {
     question: 'Does it need the internet?',
-    answer: ['No. The speech models are built into the app, so captions work in airplane mode. The first caption after installing takes a little longer while your iPhone prepares the speech model.'],
+    answer: ['No. The speech models are built into the app, so captions work in airplane mode. The first time you start captions after installing or updating the app, it can take a few minutes while your iPhone or iPad prepares the speech model.'],
   },
   {
     question: 'Does it record audio?',
@@ -65,17 +76,18 @@ const scribe = (): FaqItem[] => [
   accuracy('scribe'),
   {
     question: 'Is there a subscription?',
-    answer: ['No. Stan Scribe is a one-time purchase, and Stan Scribe Light is free. Neither has in-app purchases, ads or subscriptions.'],
+    answer: ['No. Stan Scribe is free to download, with a free 7-day trial of everything. After the trial, one payment unlocks it all for good, or captions keep working with the Default theme and the Basic speech model. If you bought Stan Scribe before, you keep everything. Stan Scribe Light is free. Neither has ads or a subscription.'],
   },
   {
     question: 'What is the difference between Stan Scribe and Stan Scribe Light?',
-    answer: ['Both have live captions that work offline, speaker colors and names, 25 languages and big text. Stan Scribe adds the Advanced speech model, 23 color themes including painted ones, and themes from your own photos. Stan Scribe Light has one speech model and a black or a white page, and it is a smaller download.'],
+    answer: ['Both have live captions that work offline, speaker colors and names, and big text. Stan Scribe adds the Advanced speech model, focus on one voice, 23 color themes including painted ones, and themes from your own photos. Stan Scribe Light has one speech model and a black or a white page, and it is a smaller download. Stan Scribe captions 30 languages and Stan Scribe Light 25.'],
   },
   WHAT_YOU_NEED,
   {
-    question: 'Which languages does it caption?',
-    answer: [`${LANGUAGES.slice(0, -1).join(', ')} and ${LANGUAGES[LANGUAGES.length - 1]}. Choose one in Settings, or leave it on Auto.`],
+    question: WHICH_LANGUAGES,
+    answer: [`${listed(LANGUAGES.scribe)}. Stan Scribe Light captions the same languages except ${listed(SCRIBE_ONLY_LANGUAGES)}.`],
   },
+  supportPageBestCaptions('scribe'),
   ASK_FIRST,
   {
     question: 'Where are my conversations kept?',
@@ -98,7 +110,7 @@ const light = (): FaqItem[] => [
   },
   {
     question: 'How is it different from Stan Scribe?',
-    answer: ['Light has one speech model and a black or a white page, and it is a smaller download. Stan Scribe adds the Advanced speech model, 23 color themes including painted ones, and themes from your own photos. Both have the same live captions, speaker colors and 25 languages.'],
+    answer: ['Light has one speech model and a black or a white page, and it is a smaller download. Stan Scribe adds the Advanced speech model, focus on one voice, 23 color themes including painted ones, and themes from your own photos. Both have the same live captions and speaker colors. Light captions 25 languages and Stan Scribe 30.'],
   },
   {
     question: 'Does it need the internet?',
@@ -107,6 +119,8 @@ const light = (): FaqItem[] => [
   accuracy('light'),
   ASK_FIRST,
   WHAT_YOU_NEED,
+  { question: WHICH_LANGUAGES, answer: [`${listed(LANGUAGES.light)}.`] },
+  supportPageBestCaptions('light'),
 ];
 
 /** One page's questions, in the order it shows them. */

@@ -18,9 +18,15 @@ test.each([
 });
 
 test('the line drawings have nothing solid in them, as the app’s outlined symbols do not', () => {
-  for (const name of ['CaptionsIcon', 'OfflineIcon', 'NoAccountIcon', 'DeviceIcon', 'NoTrackingIcon', 'NoAudioIcon', 'SendIcon', 'AskIcon', 'VoicesIcon', 'TextSizeIcon', 'SearchIcon', 'ConversationsIcon'] as const) {
+  for (const name of ['CaptionsIcon', 'OfflineIcon', 'NoAccountIcon', 'DeviceIcon', 'NoTrackingIcon', 'NoAudioIcon', 'SendIcon', 'AskIcon', 'VoicesIcon', 'FocusIcon', 'TextSizeIcon', 'SearchIcon', 'ConversationsIcon'] as const) {
     expect([name, filled(draw(icons[name]))]).toEqual([name, []]);
   }
+});
+
+test('Focus on one voice is a head with two sound waves, as the app’s person.wave.2 is', () => {
+  const paths = Array.from(draw(icons.FocusIcon).querySelectorAll('path')).map((p) => p.getAttribute('d'));
+  expect(paths).toHaveLength(3);
+  expect(paths[0]).toMatch(/^M8\.8 20v-4\.1/);
 });
 
 test('Live captions is a speech bubble with two lines of captions, as the app’s captions.bubble is', () => {

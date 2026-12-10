@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Devin Hunt contact@devinhunt.com
 // components/stanscribe/ComparisonTable.tsx
-// "Which one is for you?": the four differences a buyer weighs, as a real table (th scope). What the apps
+// "Which one is for you?": the differences a buyer weighs, as a real table (th scope). What the apps
 // share is one line above it (BOTH_APPS_SHARE). Its columns are drawn plainly for readers who are not
 // technical: a frame, a filled header row with each app's icon, and a rule beside each app's column. Cells
 // hyphenate and drop to 16px below sm so the table fits 320px; the focusable region is the fallback at
@@ -10,8 +10,10 @@ import { AppIcon } from '@/components/stanscribe/AppIcon';
 import { cn } from '@/lib/utils';
 
 const ROWS: [feature: string, scribe: string, light: string][] = [
-  ['Price', 'Pay once', 'Free'],
+  ['Price', 'Free 7-day trial, then pay once', 'Free'],
   ['Speech models', 'Advanced and Basic', 'Basic'],
+  ['Languages', '30', '25'],
+  ['Focus on one voice', 'Yes', 'No'],
   ['Looks', '23 themes, painted ones, and your own photos', 'Black or white'],
   ['Download', 'Larger', 'Smaller'],
 ];

@@ -85,7 +85,7 @@ export const APPS: Record<AppKey, AppInfo> = {
   scribe: {
     name: 'Stan Scribe',
     ...PLACES.scribe,
-    offer: 'Pay once. No subscription.',
+    offer: 'Free 7-day trial. Pay once. No subscription.',
     appStoreUrl: 'https://apps.apple.com/us/app/stan-scribe/id6822377139',
   },
   light: {
@@ -121,10 +121,10 @@ const shot = (file: string, width: number, height: number, alt: string): ShotIma
 
 /** Framed screenshots from the app repo's mockups/, with copy.md's alt text. */
 export const SHOTS = {
-  hero: shot('hero-stan-scribe', 1800, 1795, "Three iPhones showing Stan Scribe's live captions. Each speaker's words are labeled Person 1, 2 or 3 in blue, orange or green. Large buttons along the bottom read Smaller, Larger, Save and Stop."),
+  hero: shot('hero-stan-scribe', 1800, 1795, "Three iPhones showing Stan Scribe's live captions, two of them in painted themes. Alex, Rosa and a third speaker plan dinner on Saturday, each labeled in their own color. Large buttons along the bottom read Smaller, Larger, Save and Stop."),
   bothApps: shot('both-apps', 1600, 1690, 'Stan Scribe and Stan Scribe Light on two iPhones, showing live captions in color.'),
-  liveGraphite: shot('stan-scribe-live-graphite', 900, 1679, "Stan Scribe listening for 4 minutes 20 seconds. Three speakers' lines in blue, orange and green, the newest in bright white."),
-  liveLarge: shot('stan-scribe-live-large', 900, 1679, 'Captions in very large text, two short lines filling the screen.'),
+  liveGraphite: shot('stan-scribe-live-graphite', 900, 1679, "Stan Scribe listening. Alex, Rosa and a third speaker plan dinner, their lines in orange, blue and green, the newest in bright white."),
+  liveLarge: shot('stan-scribe-live-large', 900, 1679, 'Captions in very large text: three short lines from Alex, Rosa and a third speaker fill the screen.'),
   conversation: shot('stan-scribe-conversation', 900, 1679, "A saved conversation titled Dinner with Alex at Rosa's Cafe, with a short summary, its topic and place, and one highlighted line."),
   library: shot('stan-scribe-library', 900, 1679, 'Saved conversations, with a calendar of October and a search field.'),
   themes: shot('stan-scribe-painted-themes', 2000, 1411, "Five iPhones showing Stan Scribe's live captions in five themes, two of them paintings. Each shows the same conversation, Alex, Rosa and a third speaker planning dinner on Saturday."),
@@ -137,7 +137,7 @@ export const SHOTS = {
  * so raise the ?v= number whenever scripts/stanscribe-social.mjs redraws the card.
  */
 export const SOCIAL_IMAGE = {
-  url: `${STANSCRIBE_ORIGIN}/images/stanscribe/stan-scribe-social.jpg?v=2`,
+  url: `${STANSCRIBE_ORIGIN}/images/stanscribe/stan-scribe-social.jpg?v=3`,
   width: 1200,
   height: 630,
   alt: 'The name Stan Scribe and its tagline beside three iPhones showing live captions in color.',
@@ -148,13 +148,18 @@ export const LIGHT_SUMMARY =
   'The same live captions and speaker colors as Stan Scribe, made simpler: one speech model, a black or a white page, and a smaller download.';
 
 /** Above the comparison table, which lists only the differences. */
-export const BOTH_APPS_SHARE = 'Both caption offline, with speaker colors and names, in 25 languages. Neither has in-app purchases.';
+export const BOTH_APPS_SHARE = 'Both caption offline, with speaker colors and names. Stan Scribe captions 30 languages and Stan Scribe Light 25.';
 
-/** Follows a bold "Not sure?". */
-export const LIGHT_NOT_SURE = 'Start with Light.';
 
-export const LANGUAGES = [
+const LIGHT_LANGUAGES = [
   'Bulgarian', 'Croatian', 'Czech', 'Danish', 'Dutch', 'English', 'Estonian', 'Finnish', 'French',
   'German', 'Greek', 'Hungarian', 'Italian', 'Latvian', 'Lithuanian', 'Maltese', 'Polish',
   'Portuguese', 'Romanian', 'Russian', 'Slovak', 'Slovenian', 'Spanish', 'Swedish', 'Ukrainian',
 ];
+
+export const SCRIBE_ONLY_LANGUAGES = ['Arabic', 'Chinese', 'Japanese', 'Korean', 'Vietnamese'];
+
+export const LANGUAGES: Record<AppKey, string[]> = {
+  scribe: [...LIGHT_LANGUAGES, ...SCRIBE_ONLY_LANGUAGES].sort(),
+  light: LIGHT_LANGUAGES,
+};

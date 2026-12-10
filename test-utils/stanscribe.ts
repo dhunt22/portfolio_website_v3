@@ -6,11 +6,12 @@
 
 const BANNED: [RegExp, string][] = [
   [/whisper/i, 'never name the speech model'],
-  [/\b(nvidia|moondream|parakeet|sortformer|fluidinference|fluid inference|openai)\b/i, 'no model or model-company names'],
+  [/\b(nvidia|moondream|m87|parakeet|sortformer|fluidinference|fluid inference|fluidaudio|openai|cohere)\b/i, 'no model or model-company names'],
   [/transcri/i, 'say "captions", not transcription'],
-  [/\$|\b\d+\.\d\d\b/, 'no prices'],
+  [/[$€£]|\b\d+[.,]\d\d\b|\bdollars?\b/i, 'no prices'],
   [/\b(tip|tips|tipping|donate|donation)\b/i, 'never "tip" or "donate"'],
-  [/\b(lite|trial|crippled)\b/i, 'Light is "the simple edition"'],
+  [/\b(lite|crippled)\b/i, 'Light is "the simple edition"'],
+  [/\bLight(?:’s|'s)?[\s,:]+(?:\S+\s+){0,2}trial\b|\bLight is an? (?:\S+ )?trial\b|\btrial (?:version|edition)\b/i, 'Light is "the simple edition", never a trial'],
   [/nothing ever leaves/i, 'that privacy claim needs its qualifier'],
   [/—/, 'no em dashes: end the sentence or use a comma'],
 ];

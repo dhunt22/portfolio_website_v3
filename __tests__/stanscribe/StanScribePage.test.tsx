@@ -62,6 +62,12 @@ test('the hero is the listing’s header: icon, name, tagline, four facts and th
   expect(hero.className).toMatch(/\bz-10\b/);
 });
 
+test('the two download tiles are wide enough for Stan Scribe’s offer on one line on a laptop', () => {
+  const hero = renderPage().querySelector('section')!;
+  const tiles = within(hero).getByRole('link', { name: 'Download Stan Scribe on the App Store' }).closest('div.grid')!;
+  expect(tiles.className).toMatch(/\bmax-w-192\b/);
+});
+
 test('the hang length is set once, on the card, and the picture and the band under it both read it', () => {
   const bands = renderPage().querySelector<HTMLElement>('.bands')!;
   expect(bands.style.getPropertyValue('--hang')).not.toBe('');
@@ -94,8 +100,12 @@ test('presents both apps, with the comparison at #light', () => {
   const light = page.querySelector<HTMLElement>('#light')!;
   expect(within(light).getByRole('heading', { level: 2, name: 'Which one is for you?' })).toBeInTheDocument();
   expect(within(light).getByRole('table')).toBeInTheDocument();
-  expect(light.textContent).toMatch(/Both caption offline, with speaker colors and names, in 25 languages\. Neither has in-app purchases\./);
-  expect(light.textContent).toMatch(/Not sure\? Start with Light\./);
+  expect(light.textContent).toMatch(/Both caption offline, with speaker colors and names\. Stan Scribe captions 30 languages and Stan Scribe Light 25\./);
+  expect(light.textContent).not.toMatch(/in-app purchases/);
+  // Since the 7-day trial the comparison sends people to Stan Scribe, not to Light (owner, 2026-12-10).
+  expect(light.textContent).not.toMatch(/Not sure/);
+  expect(within(light).getByRole('link', { name: 'Download Stan Scribe on the App Store' })).toHaveAttribute('href', APPS.scribe.appStoreUrl);
+  expect(within(light).queryByRole('link', { name: 'Download Stan Scribe Light on the App Store' })).toBeNull();
 });
 
 test('images have alt text and headings are in order', () => {
@@ -126,24 +136,29 @@ test('the story is three short paragraphs, with the rest one click away', () => 
   ]);
   const rest = more.textContent ?? '';
   expect(rest).toMatch(/I used AI to help me build it\./);
-  expect(rest).toMatch(/Stan Scribe Light is free\. The full Stan Scribe is a one-time purchase, with no subscription\./);
+  expect(rest).toMatch(/Stan Scribe Light is free\. The full Stan Scribe is free to try for 7 days, then a one-time purchase, with no subscription\./);
   expect(rest).toMatch(/Stan took it to a doctor’s appointment too/);
-  expect(rest).toMatch(/a live translation app/);
+  expect(rest).not.toMatch(/Next I want/);
+  expect(more.querySelectorAll('p')).toHaveLength(2);
   expect(page.querySelector('#behind-the-app')).toBeNull();
 });
 
-test('features: six rows with icons, five screens with labels, and why the themes are there', () => {
+test('features: seven rows with icons, the two new in 1.2 first, five screens with labels, and why the themes are there', () => {
   const page = renderPage();
   const features = page.querySelector<HTMLElement>('#features')!;
   expect(within(features).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
+    'Focus on one voice, New',
+    'Voices it knows, New',
     'Speakers in color',
-    'Voices it knows',
     'Big text, clear buttons',
     'Keeps listening',
     'Conversations you keep',
     'Choose how it looks',
   ]);
   expect(features.textContent).toMatch(/23 themes I curated, or make your own from your photos\./);
+  expect(features.textContent).toMatch(/Select an individual speaker and only their words will show, even in a busy conversation\./);
+  expect(features.textContent).toMatch(/Setting up voice profiles made easy\. Select an unnamed person in a conversation and, with their permission, learn their voice as they speak\./);
+  expect(features.textContent).not.toMatch(/unclear/i);
   expect(features.textContent).toMatch(/Something you use every day should not look clinical\./);
   // The five screens, then one picture of five themes under the line that says why the themes are there.
   const pictures = Array.from(features.querySelectorAll('img'));
@@ -157,11 +172,19 @@ test('features: six rows with icons, five screens with labels, and why the theme
     'Text as big as you need',
     'Saved as text',
     'Find any conversation',
-    '25 languages',
+    '30 languages',
   ]);
   expect(screens.querySelectorAll('img')).toHaveLength(5);
   // A grid, not a sideways scroller.
   expect(screens.className).not.toMatch(/overflow-x/);
+});
+
+test('the New label is read after a pause and is body-sized, like every other word but the fine print', () => {
+  const features = renderPage().querySelector<HTMLElement>('#features')!;
+  expect(within(features).getByRole('heading', { level: 3, name: /^Focus on one voice\s*,\s*New$/ })).toBeInTheDocument();
+  const labels = Array.from(features.querySelectorAll('h3 span')).filter((span) => span.textContent === 'New');
+  expect(labels).toHaveLength(2);
+  for (const label of labels) expect(label.className).toMatch(/\btext-lg\b/);
 });
 
 test('every count of themes on the page is 23, the number that ships', () => {
@@ -186,7 +209,7 @@ test('privacy: five rows in the tour’s style, each label visible and each open
     expect(row.querySelector('summary span[aria-hidden="true"] svg')).not.toBeNull();
   }
   expect(rows[0].textContent).toMatch(/captions work in airplane mode\./);
-  expect(rows[1].textContent).toMatch(/The app never connects to the internet\./);
+  expect(rows[1].textContent).toMatch(/Captions never use the internet\. The only time the app goes online is through Apple’s App Store, for the free trial and the unlock\./);
   expect(rows[2].textContent).toMatch(/keeps none of the sound/);
   expect(rows[3].textContent).toMatch(/share or export a conversation, sync it to a notes folder, or turn on iCloud backup to your own iCloud\./);
   expect(rows[4].textContent).toMatch(/Set up someone’s voice only with their permission\./);

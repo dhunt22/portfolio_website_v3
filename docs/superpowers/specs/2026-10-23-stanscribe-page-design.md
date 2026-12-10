@@ -83,9 +83,12 @@ image (lazy).
   `/stanscribe/terms/`, `/stanscribe/acknowledgements/`; same for Light on `/stanscribe-light/`.
 - Visible: "captions can be wrong" (FAQ, always open) and "Ask before you caption people".
 - Banned anywhere (text, alt, metadata, file names): "Whisper" (any case); model or model-company
-  names (NVIDIA, Moondream, Parakeet, Sortformer); prices / `$`; "tip", "donate"; "subscription"
-  except as "No subscription"/"no … subscriptions"; "transcription"/"transcribe" in headings;
-  "lite", "trial", "crippled" for Light.
+  names (NVIDIA, Moondream, Parakeet, Sortformer, and since 1.2 Cohere, "Transcribe" and Fluid Inference);
+  prices / `$`; "tip", "donate"; "subscription" except as "No subscription"/"no … subscriptions";
+  "transcription"/"transcribe" in headings; "lite", "crippled" for Light. Since 1.2 (2026-12-10) Stan Scribe
+  has a free 7-day trial and a one-time unlock, so "trial" is allowed for Stan Scribe and banned within two
+  words after "Light". Never say which speech model a language runs on, and give each app its own language
+  count (30 and 25).
 - Accessibility: alt text from copy.md on every image; body ≥18px using `text-ink-body` or stronger
   (≥7:1 in both themes, verified: light 10.3:1, dark 9.5:1 on page / 7.8:1 on card); muted text only
   for small print (≥4.5:1); one h1, headings in order; visible focus ring (existing global);

@@ -21,6 +21,7 @@ import {
   ChevronIcon,
   ConversationsIcon,
   DeviceIcon,
+  FocusIcon,
   LockIcon,
   LooksIcon,
   NoAccountIcon,
@@ -40,7 +41,7 @@ import { BAND, BAND_COLUMN, BANDS, COLUMN, Section } from '@/components/stanscri
 import { TYPE } from '@/components/stanscribe/type';
 import { ContourBackdrop } from '@/components/ui/ContourBackdrop';
 import { HeroLoadIn } from '@/components/ui/HeroLoadIn';
-import { BOTH_APPS_SHARE, LIGHT_NOT_SURE, SHOTS, SITE_NAME, SOCIAL_IMAGE, pageHref, pageUrl, type ShotImage } from '@/lib/stanscribe';
+import { BOTH_APPS_SHARE, SHOTS, SITE_NAME, SOCIAL_IMAGE, pageHref, pageUrl, type ShotImage } from '@/lib/stanscribe';
 import { cn } from '@/lib/utils';
 
 const TITLE = 'Stan Scribe: live captions for every voice';
@@ -88,14 +89,19 @@ const STORY = [
 ];
 
 const STORY_MORE = [
-  'I used AI to help me build it. I wanted as many people as possible to have it, at the lowest cost I could manage. Stan Scribe Light is free. The full Stan Scribe is a one-time purchase, with no subscription. Both work without the internet.',
+  'I used AI to help me build it. I wanted as many people as possible to have it, at the lowest cost I could manage. Stan Scribe Light is free. The full Stan Scribe is free to try for 7 days, then a one-time purchase, with no subscription. Both work without the internet.',
   'Stan took it to a doctor’s appointment too, and my mom didn’t have to shout and repeat what the doctor said.',
-  'Next I want to add more languages, make the speech models smaller and faster, and build a live translation app the same way. That one is in progress.',
 ];
 
-const FEATURES: Row[] = [
+const FEATURES: (Row & { isNew?: true })[] = [
+  { icon: <FocusIcon />, isNew: true, title: 'Focus on one voice', body: 'Select an individual speaker and only their words will show, even in a busy conversation.' },
+  {
+    icon: <VoicesIcon />,
+    isNew: true,
+    title: 'Voices it knows',
+    body: 'Setting up voice profiles made easy. Select an unnamed person in a conversation and, with their permission, learn their voice as they speak.',
+  },
   { icon: <SpeakerDots />, title: 'Speakers in color', body: 'A color and a name for each speaker.' },
-  { icon: <VoicesIcon />, title: 'Voices it knows', body: 'Teach it the people you talk with most, with their permission.' },
   { icon: <TextSizeIcon />, title: 'Big text, clear buttons', body: 'Every button says what it does: Smaller, Larger, Save, Stop.' },
   { icon: <LockIcon />, title: 'Keeps listening', body: 'Lock your iPhone and captions keep going until you tap Stop.' },
   { icon: <SearchIcon />, title: 'Conversations you keep', body: 'Find any one by date, person or word. Export it, or back it up to your own iCloud.' },
@@ -108,24 +114,38 @@ const SCREENS: { image: ShotImage; label: string }[] = [
   { image: SHOTS.liveLarge, label: 'Text as big as you need' },
   { image: SHOTS.conversation, label: 'Saved as text' },
   { image: SHOTS.library, label: 'Find any conversation' },
-  { image: SHOTS.languages, label: '25 languages' },
+  { image: SHOTS.languages, label: '30 languages' },
 ];
 
 const PRIVACY: Row[] = [
   { icon: <DeviceIcon />, title: 'Everything stays on your iPhone or iPad', body: 'The speech models are built into the app, so captions work in airplane mode.' },
-  { icon: <NoTrackingIcon />, title: 'No account. No ads. No tracking.', body: 'The app never connects to the internet.' },
+  {
+    icon: <NoTrackingIcon />,
+    title: 'No account. No ads. No tracking.',
+    body: 'Captions never use the internet. The only time the app goes online is through Apple’s App Store, for the free trial and the unlock.',
+  },
   { icon: <NoAudioIcon />, title: 'No audio is saved', body: 'The app turns sound into captions as you listen and keeps none of the sound. It saves only the words of conversations you keep, on your device.' },
   { icon: <SendIcon />, title: 'Your words leave only when you send them', body: 'That is when you share or export a conversation, sync it to a notes folder, or turn on iCloud backup to your own iCloud.' },
   { icon: <AskIcon />, title: 'Ask before you caption people', body: 'The app hears everyone nearby. In some places, everyone in a conversation must agree before it is captured, so tell people the app is on. Set up someone’s voice only with their permission.' },
 ];
 
 /** An icon tile, a name and one line, at the same two sizes everywhere on the page. */
-function IconRow({ icon, title, body, tone }: Row & { tone?: 'start' | 'stop' }) {
+function IconRow({ icon, title, body, tone, isNew }: Row & { tone?: 'start' | 'stop'; isNew?: true }) {
   return (
     <li className="grid grid-cols-[3rem_1fr] gap-x-4">
       <IconTile tone={tone}>{icon}</IconTile>
       <div>
-        <h3 className={TYPE.heading}>{title}</h3>
+        <h3 className={TYPE.heading}>
+          {title}
+          {isNew && (
+            <>
+              <span className="sr-only">,</span>{' '}
+              <span className="ml-1 inline-block rounded-full border border-link-hover px-2.5 align-[0.15em] font-sans text-lg font-semibold leading-snug text-link-hover">
+                New
+              </span>
+            </>
+          )}
+        </h3>
         <p className={cn(TYPE.body, 'mt-1')}>{body}</p>
       </div>
     </li>
@@ -157,7 +177,7 @@ export default function StanScribePage() {
                   </li>
                 ))}
               </ul>
-              <div className="mx-auto mt-10 grid max-w-160 gap-x-10 gap-y-8 sm:grid-cols-2">
+              <div className="mx-auto mt-10 grid max-w-192 gap-x-10 gap-y-8 sm:grid-cols-2">
                 <DownloadBlock app="scribe" />
                 <DownloadBlock app="light" />
               </div>
@@ -239,9 +259,7 @@ export default function StanScribePage() {
           <div className={COLUMN}>
             <p className={TYPE.lead}>{BOTH_APPS_SHARE}</p>
             <ComparisonTable className="mt-8" />
-            <p className={cn(TYPE.body, 'mt-6')}>
-              <strong className="font-semibold text-ink-strong">Not sure?</strong> {LIGHT_NOT_SURE}
-            </p>
+            <DownloadBlock app="scribe" className="mt-8 items-start text-left" />
           </div>
         </Section>
 

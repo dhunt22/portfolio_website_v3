@@ -15,7 +15,7 @@ import { BAND, BAND_COLUMN, BANDS, COLUMN, INTRO, Section } from '@/components/s
 import { TYPE } from '@/components/stanscribe/type';
 import { ContourBackdrop } from '@/components/ui/ContourBackdrop';
 import { HeroLoadIn } from '@/components/ui/HeroLoadIn';
-import { BOTH_APPS_SHARE, LIGHT_NOT_SURE, LIGHT_SUMMARY, SHOTS, SITE_NAME, SOCIAL_IMAGE, pageHref, pageUrl } from '@/lib/stanscribe';
+import { BOTH_APPS_SHARE, LIGHT_SUMMARY, SHOTS, SITE_NAME, SOCIAL_IMAGE, pageHref, pageUrl } from '@/lib/stanscribe';
 import { cn } from '@/lib/utils';
 
 const TITLE = 'Stan Scribe Light: live captions, the simple edition';
@@ -64,9 +64,6 @@ export default function StanScribeLightPage() {
           <div className={COLUMN}>
             <p className={TYPE.lead}>{BOTH_APPS_SHARE}</p>
             <ComparisonTable className="mt-8" />
-            <p className={cn(TYPE.body, 'mt-6')}>
-              <strong className="font-semibold text-ink-strong">Not sure?</strong> {LIGHT_NOT_SURE}
-            </p>
             <div className="mt-6 flex flex-wrap gap-x-8 gap-y-1">
               <a href={pageHref('scribe')} className={cn(TYPE.body, TYPE.link, 'inline-block py-1')}>
                 See everything in Stan Scribe <span aria-hidden="true">→</span>
