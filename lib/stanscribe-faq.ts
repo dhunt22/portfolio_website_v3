@@ -23,13 +23,11 @@ const accuracy = (app: AppKey): FaqItem => ({
   ],
 });
 
-/** "A, B and C". */
 const listed = (items: string[]): string => `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
 
 const WHICH_LANGUAGES = 'Which languages does it caption?';
 
-/** Word for word the answer on the app's own support page (app repo, site/<app>/index.html). */
-const bestCaptions = (app: AppKey): FaqItem => ({
+const supportPageBestCaptions = (app: AppKey): FaqItem => ({
   question: 'How do I get the best captions in my language?',
   answer: [
     `In ${APPS[app].name}, open More, then Settings, and pick the language being spoken under Language. Auto suits conversations that switch between languages. If the captions come out in the wrong language or as wrong words, pick the language.`,
@@ -89,7 +87,7 @@ const scribe = (): FaqItem[] => [
     question: WHICH_LANGUAGES,
     answer: [`${listed(LANGUAGES.scribe)}. Stan Scribe Light captions the same languages except ${listed(SCRIBE_ONLY_LANGUAGES)}.`],
   },
-  bestCaptions('scribe'),
+  supportPageBestCaptions('scribe'),
   ASK_FIRST,
   {
     question: 'Where are my conversations kept?',
@@ -122,7 +120,7 @@ const light = (): FaqItem[] => [
   ASK_FIRST,
   WHAT_YOU_NEED,
   { question: WHICH_LANGUAGES, answer: [`${listed(LANGUAGES.light)}.`] },
-  bestCaptions('light'),
+  supportPageBestCaptions('light'),
 ];
 
 /** One page's questions, in the order it shows them. */

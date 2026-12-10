@@ -93,7 +93,6 @@ const STORY_MORE = [
   'Stan took it to a doctor’s appointment too, and my mom didn’t have to shout and repeat what the doctor said.',
 ];
 
-/** `isNew` marks what the current version added, first in the list. Take it off when the next version ships. */
 const FEATURES: (Row & { isNew?: true })[] = [
   { icon: <FocusIcon />, isNew: true, title: 'Focus on one voice', body: 'Select an individual speaker and only their words will show, even in a busy conversation.' },
   {

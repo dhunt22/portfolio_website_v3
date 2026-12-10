@@ -22,7 +22,6 @@ export function DownloadBlock({ app, withName = true, className }: DownloadBlock
           <p className={cn(TYPE.body, 'text-balance')}>{info.offer}</p>
         </>
       )}
-      {/* At the foot of the tile, so two tiles side by side keep their badges level when one offer wraps. */}
       <div className={cn('mt-auto', withName && 'pt-2')}>
         <a href={info.appStoreUrl} aria-label={`Download ${info.name} on the App Store`} className="inline-block rounded-[10px]">
           {/* A plain img: Apple's badge is used exactly as supplied. */}

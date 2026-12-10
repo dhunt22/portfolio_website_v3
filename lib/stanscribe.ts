@@ -159,10 +159,8 @@ const LIGHT_LANGUAGES = [
   'Portuguese', 'Romanian', 'Russian', 'Slovak', 'Slovenian', 'Spanish', 'Swedish', 'Ukrainian',
 ];
 
-/** The five that Stan Scribe captions since 1.2 and Light does not. */
 export const SCRIBE_ONLY_LANGUAGES = ['Arabic', 'Chinese', 'Japanese', 'Korean', 'Vietnamese'];
 
-/** Each app's caption languages, in alphabetical order, as its Language menu lists them. */
 export const LANGUAGES: Record<AppKey, string[]> = {
   scribe: [...LIGHT_LANGUAGES, ...SCRIBE_ONLY_LANGUAGES].sort(),
   light: LIGHT_LANGUAGES,
