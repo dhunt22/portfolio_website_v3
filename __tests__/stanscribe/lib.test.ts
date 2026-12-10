@@ -2,7 +2,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { APP_ICONS, APP_STORE_BADGE, BOTH_APPS_SHARE, FAVICONS, LANGUAGES, LIGHT_NOT_SURE, LIGHT_SUMMARY, SHOTS, SITE_NAME, SOCIAL_IMAGE } from '@/lib/stanscribe';
+import { APP_ICONS, APP_STORE_BADGE, APPS, BOTH_APPS_SHARE, FAVICONS, LANGUAGES, LIGHT_NOT_SURE, LIGHT_SUMMARY, SHOTS, SITE_NAME, SOCIAL_IMAGE } from '@/lib/stanscribe';
+import { answerText, faq } from '@/lib/stanscribe-faq';
 import { findCopyViolations } from '@/test-utils/stanscribe';
 
 const PUBLIC = join(__dirname, '..', '..', 'public');
@@ -100,6 +101,15 @@ describe('findCopyViolations', () => {
     'Thanks — Devin',
     'Stan Scribe Light is a trial.',
     'A Light trial.',
+    'Stan Scribe Light is a free trial.',
+    'Light’s trial.',
+    'Light: a 7-day trial.',
+    'Light, a trial edition.',
+    'A trial version of Stan Scribe Light.',
+    'Only €9,99.',
+    'Under 10 dollars.',
+    'Built with FluidAudio.',
+    'A model by M87 Labs.',
   ])(
     'flags %p',
     (text) => expect(findCopyViolations(text)).not.toEqual([]),
@@ -109,8 +119,33 @@ describe('findCopyViolations', () => {
     expect(findCopyViolations('Pay once. No subscription. Is there a subscription? No.')).toEqual([]);
   });
 
+  test('allows the comparison table, where Light’s column follows Stan Scribe’s price', () => {
+    expect(findCopyViolations('Stan Scribe Stan Scribe Light Price Free 7-day trial, then pay once Free')).toEqual([]);
+  });
+
   test('allows Stan Scribe’s 7-day trial, the one trial there is', () => {
     expect(findCopyViolations('Free 7-day trial. Pay once. No subscription.')).toEqual([]);
     expect(findCopyViolations('Stan Scribe is free to download, with a free 7-day trial of everything. After the trial, one payment unlocks it all.')).toEqual([]);
+  });
+});
+
+describe('what 1.2 changes', () => {
+  test('Light’s own words never mention a trial', () => {
+    const light = [APPS.light.offer, LIGHT_SUMMARY, ...faq('light').map((item) => `${item.question} ${answerText(item.answer)}`)];
+    for (const words of light) expect(words).not.toMatch(/trial/i);
+  });
+
+  test('no sentence ties a language to the trial, the unlock or the Advanced model', () => {
+    const words = [...faq('scribe'), ...faq('light')].map((item) => answerText(item.answer)).join(' ');
+    for (const sentence of words.split(/(?<=[.?!])\s+/)) {
+      if (LANGUAGES.scribe.some((language) => sentence.includes(language))) expect(sentence).not.toMatch(/trial|unlock|Advanced/);
+    }
+  });
+
+  // Fails until the app repo's 1.2 legal pages are synced (npm run sync:stanscribe-legal), which happens only once
+  // 1.2 is on its origin/main. That is the merge gate: the page and its Terms must describe the same version.
+  test('the price words on the page and the synced Terms describe the same version', () => {
+    const terms = readFileSync(join(__dirname, '..', '..', 'content', 'stanscribe-legal', 'stanscribe', 'terms.html'), 'utf8');
+    expect(/7-day trial/.test(terms)).toBe(/7-day trial/.test(APPS.scribe.offer));
   });
 });

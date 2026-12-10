@@ -144,8 +144,8 @@ test('features: seven rows with icons, the two new in 1.2 first, five screens wi
   const page = renderPage();
   const features = page.querySelector<HTMLElement>('#features')!;
   expect(within(features).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
-    'Focus on one voice New',
-    'Voices it knows New',
+    'Focus on one voice, New',
+    'Voices it knows, New',
     'Speakers in color',
     'Big text, clear buttons',
     'Keeps listening',
@@ -176,6 +176,14 @@ test('features: seven rows with icons, the two new in 1.2 first, five screens wi
   expect(screens.className).not.toMatch(/overflow-x/);
 });
 
+test('the New label is read after a pause and is body-sized, like every other word but the fine print', () => {
+  const features = renderPage().querySelector<HTMLElement>('#features')!;
+  expect(within(features).getByRole('heading', { level: 3, name: /^Focus on one voice\s*,\s*New$/ })).toBeInTheDocument();
+  const labels = Array.from(features.querySelectorAll('h3 span')).filter((span) => span.textContent === 'New');
+  expect(labels).toHaveLength(2);
+  for (const label of labels) expect(label.className).toMatch(/\btext-lg\b/);
+});
+
 test('every count of themes on the page is 23, the number that ships', () => {
   // The features row, the comparison table, the FAQ answer and the FAQ's structured data.
   const counts = Array.from((renderPage().textContent ?? '').matchAll(/(\d+) (?:color )?themes/g), (match) => match[1]);
@@ -198,7 +206,7 @@ test('privacy: five rows in the tour’s style, each label visible and each open
     expect(row.querySelector('summary span[aria-hidden="true"] svg')).not.toBeNull();
   }
   expect(rows[0].textContent).toMatch(/captions work in airplane mode\./);
-  expect(rows[1].textContent).toMatch(/The app never connects to the internet\./);
+  expect(rows[1].textContent).toMatch(/Captions never use the internet\. The only time the app goes online is through Apple’s App Store, for the free trial and the unlock\./);
   expect(rows[2].textContent).toMatch(/keeps none of the sound/);
   expect(rows[3].textContent).toMatch(/share or export a conversation, sync it to a notes folder, or turn on iCloud backup to your own iCloud\./);
   expect(rows[4].textContent).toMatch(/Set up someone’s voice only with their permission\./);

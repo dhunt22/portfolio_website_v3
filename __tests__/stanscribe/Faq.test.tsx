@@ -73,7 +73,7 @@ describe.each([
     const { items } = faqOf(renderPage());
     for (const { question, answer } of items) {
       expect(findCopyViolations(`${question} ${answer}`)).toEqual([]);
-      for (const sentence of answer.split(/(?<=\.)\s+/).filter((s) => /sound|audio/i.test(s))) expect(sentence).not.toMatch(/seconds|minutes/);
+      for (const sentence of answer.split(/(?<=[.?!])\s+/).filter((s) => /sound|audio|record/i.test(s))) expect(sentence).not.toMatch(/\b(seconds?|minutes?|hours?)\b/);
     }
   });
 

@@ -22,7 +22,7 @@ export function DownloadBlock({ app, withName = true, className }: DownloadBlock
           <p className={cn(TYPE.body, 'text-balance')}>{info.offer}</p>
         </>
       )}
-      <div className={cn('mt-auto', withName && 'pt-2')}>
+      <div className={cn('mt-auto flex', withName && 'pt-2')}>
         <a href={info.appStoreUrl} aria-label={`Download ${info.name} on the App Store`} className="inline-block rounded-[10px]">
           {/* A plain img: Apple's badge is used exactly as supplied. */}
           <img src={APP_STORE_BADGE.src} alt="" width={APP_STORE_BADGE.width} height={APP_STORE_BADGE.height} className="h-10 w-auto" />

@@ -119,7 +119,11 @@ const SCREENS: { image: ShotImage; label: string }[] = [
 
 const PRIVACY: Row[] = [
   { icon: <DeviceIcon />, title: 'Everything stays on your iPhone or iPad', body: 'The speech models are built into the app, so captions work in airplane mode.' },
-  { icon: <NoTrackingIcon />, title: 'No account. No ads. No tracking.', body: 'The app never connects to the internet.' },
+  {
+    icon: <NoTrackingIcon />,
+    title: 'No account. No ads. No tracking.',
+    body: 'Captions never use the internet. The only time the app goes online is through Apple’s App Store, for the free trial and the unlock.',
+  },
   { icon: <NoAudioIcon />, title: 'No audio is saved', body: 'The app turns sound into captions as you listen and keeps none of the sound. It saves only the words of conversations you keep, on your device.' },
   { icon: <SendIcon />, title: 'Your words leave only when you send them', body: 'That is when you share or export a conversation, sync it to a notes folder, or turn on iCloud backup to your own iCloud.' },
   { icon: <AskIcon />, title: 'Ask before you caption people', body: 'The app hears everyone nearby. In some places, everyone in a conversation must agree before it is captured, so tell people the app is on. Set up someone’s voice only with their permission.' },
@@ -135,8 +139,8 @@ function IconRow({ icon, title, body, tone, isNew }: Row & { tone?: 'start' | 's
           {title}
           {isNew && (
             <>
-              {' '}
-              <span className="ml-1 inline-block rounded-full border border-link-hover px-2.5 align-[0.2em] font-sans text-base font-semibold leading-relaxed text-link-hover">
+              <span className="sr-only">,</span>{' '}
+              <span className="ml-1 inline-block rounded-full border border-link-hover px-2.5 align-[0.15em] font-sans text-lg font-semibold leading-snug text-link-hover">
                 New
               </span>
             </>

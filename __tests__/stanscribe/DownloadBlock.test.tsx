@@ -24,7 +24,12 @@ test('without its name, the block is the badge alone', () => {
 test('a long offer wraps into even lines, and the badge sits at the foot of the tile, so two tiles’ badges stay level', () => {
   const { container } = render(<DownloadBlock app="scribe" />);
   expect(screen.getByText('Free 7-day trial. Pay once. No subscription.').className).toMatch(/\btext-balance\b/);
+  const tile = container.firstElementChild!;
+  expect(tile.className).toMatch(/\bflex\b/);
+  expect(tile.className).toMatch(/\bflex-col\b/);
   const badge = container.querySelector('a')!.parentElement!;
+  expect(badge.parentElement).toBe(tile);
   expect(badge.className).toMatch(/\bmt-auto\b/);
-  expect(badge).not.toBe(container.firstElementChild);
+  // A flex wrapper, so the inline badge gets no line box under it.
+  expect(badge.className).toMatch(/\bflex\b/);
 });
