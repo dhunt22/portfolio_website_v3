@@ -137,7 +137,7 @@ function IconRow({ icon, title, body, tone, isNew }: Row & { tone?: 'start' | 's
           {isNew && (
             <>
               {' '}
-              <span className="ml-1 inline-block rounded-full border border-link-hover px-2.5 align-[0.2em] text-base font-semibold leading-relaxed text-link-hover">
+              <span className="ml-1 inline-block rounded-full border border-link-hover px-2.5 align-[0.2em] font-sans text-base font-semibold leading-relaxed text-link-hover">
                 New
               </span>
             </>
@@ -174,7 +174,7 @@ export default function StanScribePage() {
                   </li>
                 ))}
               </ul>
-              <div className="mx-auto mt-10 grid max-w-160 gap-x-10 gap-y-8 sm:grid-cols-2">
+              <div className="mx-auto mt-10 grid max-w-192 gap-x-10 gap-y-8 sm:grid-cols-2">
                 <DownloadBlock app="scribe" />
                 <DownloadBlock app="light" />
               </div>

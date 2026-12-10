@@ -19,13 +19,16 @@ export function DownloadBlock({ app, withName = true, className }: DownloadBlock
       {withName && (
         <>
           <p className={TYPE.heading}>{info.name}</p>
-          <p className={TYPE.body}>{info.offer}</p>
+          <p className={cn(TYPE.body, 'text-balance')}>{info.offer}</p>
         </>
       )}
-      <a href={info.appStoreUrl} aria-label={`Download ${info.name} on the App Store`} className={cn('inline-block rounded-[10px]', withName && 'mt-2')}>
-        {/* A plain img: Apple's badge is used exactly as supplied. */}
-        <img src={APP_STORE_BADGE.src} alt="" width={APP_STORE_BADGE.width} height={APP_STORE_BADGE.height} className="h-10 w-auto" />
-      </a>
+      {/* At the foot of the tile, so two tiles side by side keep their badges level when one offer wraps. */}
+      <div className={cn('mt-auto', withName && 'pt-2')}>
+        <a href={info.appStoreUrl} aria-label={`Download ${info.name} on the App Store`} className="inline-block rounded-[10px]">
+          {/* A plain img: Apple's badge is used exactly as supplied. */}
+          <img src={APP_STORE_BADGE.src} alt="" width={APP_STORE_BADGE.width} height={APP_STORE_BADGE.height} className="h-10 w-auto" />
+        </a>
+      </div>
     </div>
   );
 }

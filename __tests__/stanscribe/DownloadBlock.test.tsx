@@ -20,3 +20,11 @@ test('without its name, the block is the badge alone', () => {
   expect(screen.queryByText('Free. The simple edition.')).toBeNull();
   expect(container.querySelectorAll('a')).toHaveLength(1);
 });
+
+test('a long offer wraps into even lines, and the badge sits at the foot of the tile, so two tiles’ badges stay level', () => {
+  const { container } = render(<DownloadBlock app="scribe" />);
+  expect(screen.getByText('Free 7-day trial. Pay once. No subscription.').className).toMatch(/\btext-balance\b/);
+  const badge = container.querySelector('a')!.parentElement!;
+  expect(badge.className).toMatch(/\bmt-auto\b/);
+  expect(badge).not.toBe(container.firstElementChild);
+});

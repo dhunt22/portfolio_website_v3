@@ -62,6 +62,13 @@ test('the hero is the listing’s header: icon, name, tagline, four facts and th
   expect(hero.className).toMatch(/\bz-10\b/);
 });
 
+test('the two download tiles are wide enough for Stan Scribe’s offer on one line on a laptop', () => {
+  // "Free 7-day trial. Pay once. No subscription." measured 344px at 18px; max-w-192 gives each tile 364px.
+  const hero = renderPage().querySelector('section')!;
+  const tiles = within(hero).getByRole('link', { name: 'Download Stan Scribe on the App Store' }).closest('div.grid')!;
+  expect(tiles.className).toMatch(/\bmax-w-192\b/);
+});
+
 test('the hang length is set once, on the card, and the picture and the band under it both read it', () => {
   const bands = renderPage().querySelector<HTMLElement>('.bands')!;
   expect(bands.style.getPropertyValue('--hang')).not.toBe('');
