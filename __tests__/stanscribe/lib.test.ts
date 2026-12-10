@@ -27,6 +27,11 @@ describe('lib/stanscribe', () => {
     for (const shot of Object.values(SHOTS)) expect(shot.alt).not.toMatch(/forest|mallard|duck|birch|windmill|seashell/i);
   });
 
+  test('no picture reads 4:20 (owner, 2026-11-18), and the live screens say who is talking', () => {
+    for (const shot of Object.values(SHOTS)) expect(shot.alt).not.toMatch(/4:20|4 minutes 20/);
+    for (const shot of [SHOTS.hero, SHOTS.liveGraphite, SHOTS.liveLarge]) expect(shot.alt).toMatch(/Alex, Rosa/);
+  });
+
   test('alt text and file names follow the brief', () => {
     for (const shot of Object.values(SHOTS)) {
       expect(shot.alt.length).toBeGreaterThan(20);
@@ -36,7 +41,7 @@ describe('lib/stanscribe', () => {
   });
 
   test('the social card is on Stan Scribe’s own address, with a version so previews fetch the redrawn card', () => {
-    expect(SOCIAL_IMAGE.url).toBe('https://stanscribe.devinhunt.com/images/stanscribe/stan-scribe-social.jpg?v=2');
+    expect(SOCIAL_IMAGE.url).toBe('https://stanscribe.devinhunt.com/images/stanscribe/stan-scribe-social.jpg?v=3');
   });
 
   test('the social card is 1200×630', async () => {
