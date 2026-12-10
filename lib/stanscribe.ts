@@ -85,7 +85,7 @@ export const APPS: Record<AppKey, AppInfo> = {
   scribe: {
     name: 'Stan Scribe',
     ...PLACES.scribe,
-    offer: 'Pay once. No subscription.',
+    offer: 'Free 7-day trial. Pay once. No subscription.',
     appStoreUrl: 'https://apps.apple.com/us/app/stan-scribe/id6822377139',
   },
   light: {
@@ -148,13 +148,22 @@ export const LIGHT_SUMMARY =
   'The same live captions and speaker colors as Stan Scribe, made simpler: one speech model, a black or a white page, and a smaller download.';
 
 /** Above the comparison table, which lists only the differences. */
-export const BOTH_APPS_SHARE = 'Both caption offline, with speaker colors and names, in 25 languages. Neither has in-app purchases.';
+export const BOTH_APPS_SHARE = 'Both caption offline, with speaker colors and names. Stan Scribe captions 30 languages and Stan Scribe Light 25.';
 
 /** Follows a bold "Not sure?". */
 export const LIGHT_NOT_SURE = 'Start with Light.';
 
-export const LANGUAGES = [
+const LIGHT_LANGUAGES = [
   'Bulgarian', 'Croatian', 'Czech', 'Danish', 'Dutch', 'English', 'Estonian', 'Finnish', 'French',
   'German', 'Greek', 'Hungarian', 'Italian', 'Latvian', 'Lithuanian', 'Maltese', 'Polish',
   'Portuguese', 'Romanian', 'Russian', 'Slovak', 'Slovenian', 'Spanish', 'Swedish', 'Ukrainian',
 ];
+
+/** The five that Stan Scribe captions since 1.2 and Light does not. */
+export const SCRIBE_ONLY_LANGUAGES = ['Arabic', 'Chinese', 'Japanese', 'Korean', 'Vietnamese'];
+
+/** Each app's caption languages, in alphabetical order, as its Language menu lists them. */
+export const LANGUAGES: Record<AppKey, string[]> = {
+  scribe: [...LIGHT_LANGUAGES, ...SCRIBE_ONLY_LANGUAGES].sort(),
+  light: LIGHT_LANGUAGES,
+};

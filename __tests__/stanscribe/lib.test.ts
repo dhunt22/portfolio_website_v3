@@ -61,14 +61,18 @@ describe('lib/stanscribe', () => {
   });
 
   test('the shared lines are short and follow the brief', () => {
-    expect(BOTH_APPS_SHARE).toBe('Both caption offline, with speaker colors and names, in 25 languages. Neither has in-app purchases.');
+    expect(BOTH_APPS_SHARE).toBe('Both caption offline, with speaker colors and names. Stan Scribe captions 30 languages and Stan Scribe Light 25.');
     expect(LIGHT_NOT_SURE).toBe('Start with Light.');
     expect(LIGHT_SUMMARY).toBe('The same live captions and speaker colors as Stan Scribe, made simpler: one speech model, a black or a white page, and a smaller download.');
     expect(findCopyViolations(`${BOTH_APPS_SHARE} ${LIGHT_NOT_SURE} ${LIGHT_SUMMARY}`)).toEqual([]);
   });
 
-  test('25 caption languages', () => {
-    expect(LANGUAGES).toHaveLength(25);
+  test('Stan Scribe captions 30 languages and Light 25, the same less five, in alphabetical order', () => {
+    expect(LANGUAGES.scribe).toHaveLength(30);
+    expect(LANGUAGES.light).toHaveLength(25);
+    expect(LANGUAGES.scribe.filter((language) => !LANGUAGES.light.includes(language))).toEqual(['Arabic', 'Chinese', 'Japanese', 'Korean', 'Vietnamese']);
+    expect(LANGUAGES.light.every((language) => LANGUAGES.scribe.includes(language))).toBe(true);
+    for (const list of Object.values(LANGUAGES)) expect(list).toEqual([...list].sort());
   });
 
   test('Apple’s badge ships at its stated size', () => {
@@ -80,12 +84,28 @@ describe('lib/stanscribe', () => {
 });
 
 describe('findCopyViolations', () => {
-  test.each(['Built on Whisper.', 'Only $4.99.', 'Fast transcription.', 'Leave a tip.', 'Monthly subscription.', 'Thanks — Devin'])(
+  test.each([
+    'Built on Whisper.',
+    'Built on Cohere’s model.',
+    'Captions by Transcribe 2.',
+    'Only $4.99.',
+    'Fast transcription.',
+    'Leave a tip.',
+    'Monthly subscription.',
+    'Thanks — Devin',
+    'Stan Scribe Light is a trial.',
+    'A Light trial.',
+  ])(
     'flags %p',
     (text) => expect(findCopyViolations(text)).not.toEqual([]),
   );
 
   test('allows the copy’s own denials and the FAQ question', () => {
     expect(findCopyViolations('Pay once. No subscription. Is there a subscription? No.')).toEqual([]);
+  });
+
+  test('allows Stan Scribe’s 7-day trial, the one trial there is', () => {
+    expect(findCopyViolations('Free 7-day trial. Pay once. No subscription.')).toEqual([]);
+    expect(findCopyViolations('Stan Scribe is free to download, with a free 7-day trial of everything. After the trial, one payment unlocks it all.')).toEqual([]);
   });
 });

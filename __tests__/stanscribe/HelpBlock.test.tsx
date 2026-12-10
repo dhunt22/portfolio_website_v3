@@ -17,13 +17,20 @@ test('HelpBlock credits Apple and the Apple logo, as Apple asks of every page th
   expect(container.textContent).toContain('App Store is a service mark of Apple Inc.');
 });
 
-test('ComparisonTable has real headers and four rows, one per difference a buyer weighs', () => {
+test('ComparisonTable has real headers and six rows, one per difference a buyer weighs', () => {
   const { container } = render(<ComparisonTable />);
   const table = screen.getByRole('table');
   expect(within(table).getAllByRole('columnheader').map((th) => th.textContent)).toEqual(
     expect.arrayContaining(['Stan Scribe', 'Stan Scribe Light']),
   );
-  expect(within(table).getAllByRole('rowheader').map((th) => th.textContent)).toEqual(['Price', 'Speech models', 'Looks', 'Download']);
+  expect(within(table).getAllByRole('row').slice(1).map((row) => Array.from(row.children, (cell) => cell.textContent))).toEqual([
+    ['Price', 'Free 7-day trial, then pay once', 'Free'],
+    ['Speech models', 'Advanced and Basic', 'Basic'],
+    ['Languages', '30', '25'],
+    ['Focus on one voice', 'Yes', 'No'],
+    ['Looks', '23 themes, painted ones, and your own photos', 'Black or white'],
+    ['Download', 'Larger', 'Smaller'],
+  ]);
   // The icons are decoration, not images with names to read.
   expect(container.querySelector('img')).toBeNull();
   expect(table.querySelectorAll('thead span[aria-hidden="true"]')).toHaveLength(2);

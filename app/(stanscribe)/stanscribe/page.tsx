@@ -21,6 +21,7 @@ import {
   ChevronIcon,
   ConversationsIcon,
   DeviceIcon,
+  FocusIcon,
   LockIcon,
   LooksIcon,
   NoAccountIcon,
@@ -88,14 +89,20 @@ const STORY = [
 ];
 
 const STORY_MORE = [
-  'I used AI to help me build it. I wanted as many people as possible to have it, at the lowest cost I could manage. Stan Scribe Light is free. The full Stan Scribe is a one-time purchase, with no subscription. Both work without the internet.',
+  'I used AI to help me build it. I wanted as many people as possible to have it, at the lowest cost I could manage. Stan Scribe Light is free. The full Stan Scribe is free to try for 7 days, then a one-time purchase, with no subscription. Both work without the internet.',
   'Stan took it to a doctor’s appointment too, and my mom didn’t have to shout and repeat what the doctor said.',
-  'Next I want to add more languages, make the speech models smaller and faster, and build a live translation app the same way. That one is in progress.',
 ];
 
-const FEATURES: Row[] = [
+/** `isNew` marks what the current version added, first in the list. Take it off when the next version ships. */
+const FEATURES: (Row & { isNew?: true })[] = [
+  { icon: <FocusIcon />, isNew: true, title: 'Focus on one voice', body: 'Select an individual speaker and only their words will show, even in a busy conversation.' },
+  {
+    icon: <VoicesIcon />,
+    isNew: true,
+    title: 'Voices it knows',
+    body: 'Setting up voice profiles made easy. Select an unnamed person in a conversation and, with their permission, learn their voice as they speak.',
+  },
   { icon: <SpeakerDots />, title: 'Speakers in color', body: 'A color and a name for each speaker.' },
-  { icon: <VoicesIcon />, title: 'Voices it knows', body: 'Teach it the people you talk with most, with their permission.' },
   { icon: <TextSizeIcon />, title: 'Big text, clear buttons', body: 'Every button says what it does: Smaller, Larger, Save, Stop.' },
   { icon: <LockIcon />, title: 'Keeps listening', body: 'Lock your iPhone and captions keep going until you tap Stop.' },
   { icon: <SearchIcon />, title: 'Conversations you keep', body: 'Find any one by date, person or word. Export it, or back it up to your own iCloud.' },
@@ -108,7 +115,7 @@ const SCREENS: { image: ShotImage; label: string }[] = [
   { image: SHOTS.liveLarge, label: 'Text as big as you need' },
   { image: SHOTS.conversation, label: 'Saved as text' },
   { image: SHOTS.library, label: 'Find any conversation' },
-  { image: SHOTS.languages, label: '25 languages' },
+  { image: SHOTS.languages, label: '30 languages' },
 ];
 
 const PRIVACY: Row[] = [
@@ -120,12 +127,22 @@ const PRIVACY: Row[] = [
 ];
 
 /** An icon tile, a name and one line, at the same two sizes everywhere on the page. */
-function IconRow({ icon, title, body, tone }: Row & { tone?: 'start' | 'stop' }) {
+function IconRow({ icon, title, body, tone, isNew }: Row & { tone?: 'start' | 'stop'; isNew?: true }) {
   return (
     <li className="grid grid-cols-[3rem_1fr] gap-x-4">
       <IconTile tone={tone}>{icon}</IconTile>
       <div>
-        <h3 className={TYPE.heading}>{title}</h3>
+        <h3 className={TYPE.heading}>
+          {title}
+          {isNew && (
+            <>
+              {' '}
+              <span className="ml-1 inline-block rounded-full border border-link-hover px-2.5 align-[0.2em] text-base font-semibold leading-relaxed text-link-hover">
+                New
+              </span>
+            </>
+          )}
+        </h3>
         <p className={cn(TYPE.body, 'mt-1')}>{body}</p>
       </div>
     </li>

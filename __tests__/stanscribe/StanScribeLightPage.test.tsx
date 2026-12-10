@@ -82,7 +82,7 @@ test('the hang length is set once, on the card, and the picture and Help under i
 test('the comparison: one line, the table, and where to go if unsure', () => {
   const page = renderPage();
   const compare = page.querySelector<HTMLElement>('#compare')!;
-  expect(compare.textContent).toMatch(/Both caption offline, with speaker colors and names, in 25 languages\. Neither has in-app purchases\./);
+  expect(compare.textContent).toMatch(/Both caption offline, with speaker colors and names\. Stan Scribe captions 30 languages and Stan Scribe Light 25\./);
   expect(within(compare).getByRole('table')).toBeInTheDocument();
   expect(compare.textContent).toMatch(/Not sure\? Start with Light\./);
 });

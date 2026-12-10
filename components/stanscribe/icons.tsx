@@ -147,6 +147,17 @@ export function VoicesIcon(props: IconProps) {
   );
 }
 
+/** The app's person.wave.2, its symbol for focus on one voice: Lucide's speech. */
+export function FocusIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M8.8 20v-4.1l1.9.2a2.3 2.3 0 0 0 2.164-2.1V8.3A5.37 5.37 0 0 0 2 8.25c0 2.8.656 3.054 1 4.55a5.77 5.77 0 0 1 .029 2.758L2 20" />
+      <path d="M19.8 17.8a7.5 7.5 0 0 0 .003-10.603" />
+      <path d="M17 15a3.5 3.5 0 0 0-.025-4.975" />
+    </Svg>
+  );
+}
+
 /** The app's A− and A+ buttons, as one drawing: Lucide's a-large-small. */
 export function TextSizeIcon(props: IconProps) {
   return (

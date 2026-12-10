@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { DownloadBlock } from '@/components/stanscribe/DownloadBlock';
 
 test.each([
-  ['scribe', 'Stan Scribe', 'Pay once. No subscription.', 'https://apps.apple.com/us/app/stan-scribe/id6822377139'],
+  ['scribe', 'Stan Scribe', 'Free 7-day trial. Pay once. No subscription.', 'https://apps.apple.com/us/app/stan-scribe/id6822377139'],
   ['light', 'Stan Scribe Light', 'Free. The simple edition.', 'https://apps.apple.com/us/app/stan-scribe-light/id6824796578'],
 ] as const)('%s: its name, its offer and Apple’s badge linking to its App Store page', (app, name, offer, url) => {
   const { container } = render(<DownloadBlock app={app} />);

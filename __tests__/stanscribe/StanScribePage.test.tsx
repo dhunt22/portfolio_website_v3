@@ -94,7 +94,9 @@ test('presents both apps, with the comparison at #light', () => {
   const light = page.querySelector<HTMLElement>('#light')!;
   expect(within(light).getByRole('heading', { level: 2, name: 'Which one is for you?' })).toBeInTheDocument();
   expect(within(light).getByRole('table')).toBeInTheDocument();
-  expect(light.textContent).toMatch(/Both caption offline, with speaker colors and names, in 25 languages\. Neither has in-app purchases\./);
+  expect(light.textContent).toMatch(/Both caption offline, with speaker colors and names\. Stan Scribe captions 30 languages and Stan Scribe Light 25\./);
+  // The unlock is an in-app purchase, so the page no longer says neither app has one.
+  expect(light.textContent).not.toMatch(/in-app purchases/);
   expect(light.textContent).toMatch(/Not sure\? Start with Light\./);
 });
 
@@ -126,24 +128,32 @@ test('the story is three short paragraphs, with the rest one click away', () => 
   ]);
   const rest = more.textContent ?? '';
   expect(rest).toMatch(/I used AI to help me build it\./);
-  expect(rest).toMatch(/Stan Scribe Light is free\. The full Stan Scribe is a one-time purchase, with no subscription\./);
+  expect(rest).toMatch(/Stan Scribe Light is free\. The full Stan Scribe is free to try for 7 days, then a one-time purchase, with no subscription\./);
   expect(rest).toMatch(/Stan took it to a doctor’s appointment too/);
-  expect(rest).toMatch(/a live translation app/);
+  // The owner dropped his plans for later versions on 2026-12-10, once 1.2 added five languages.
+  expect(rest).not.toMatch(/Next I want/);
+  expect(more.querySelectorAll('p')).toHaveLength(2);
   expect(page.querySelector('#behind-the-app')).toBeNull();
 });
 
-test('features: six rows with icons, five screens with labels, and why the themes are there', () => {
+test('features: seven rows with icons, the two new in 1.2 first, five screens with labels, and why the themes are there', () => {
   const page = renderPage();
   const features = page.querySelector<HTMLElement>('#features')!;
   expect(within(features).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
+    'Focus on one voice New',
+    'Voices it knows New',
     'Speakers in color',
-    'Voices it knows',
     'Big text, clear buttons',
     'Keeps listening',
     'Conversations you keep',
     'Choose how it looks',
   ]);
   expect(features.textContent).toMatch(/23 themes I curated, or make your own from your photos\./);
+  expect(features.textContent).toMatch(/Select an individual speaker and only their words will show, even in a busy conversation\./);
+  // The owner's words, with the brief's permission clause: voice profiles only with the person's permission.
+  expect(features.textContent).toMatch(/Setting up voice profiles made easy\. Select an unnamed person in a conversation and, with their permission, learn their voice as they speak\./);
+  // Unclear speech alerts ship in 1.2 too, but the owner left them off the list as too basic.
+  expect(features.textContent).not.toMatch(/unclear/i);
   expect(features.textContent).toMatch(/Something you use every day should not look clinical\./);
   // The five screens, then one picture of five themes under the line that says why the themes are there.
   const pictures = Array.from(features.querySelectorAll('img'));
@@ -157,7 +167,7 @@ test('features: six rows with icons, five screens with labels, and why the theme
     'Text as big as you need',
     'Saved as text',
     'Find any conversation',
-    '25 languages',
+    '30 languages',
   ]);
   expect(screens.querySelectorAll('img')).toHaveLength(5);
   // A grid, not a sideways scroller.
